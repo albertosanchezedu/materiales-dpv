@@ -59,10 +59,11 @@
   .info a { color: #2f4fa3; font-weight: 650; }
   @media (prefers-reduced-motion: reduce) { .hoja, .btn { transition: none; } }
 
-  /* Móvil: el iframe es más alto que ancho/2 → texto arriba y hojas abajo */
+  /* Móvil: el iframe es más alto que ancho/2 → las hojas arriba (lo visual siempre arriba) y el texto debajo */
   @media (max-aspect-ratio: 2/1) {
-    .bloque { border-radius: 18px; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; }
-    .txt { padding: 22px 22px 0; }
+    .bloque { border-radius: 18px; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; }
+    .hojas { order: -1; }
+    .txt { padding: 6px 24px 24px; }
     h1 { font-size: clamp(26px, 8.6vw, 38px); }
     .sub { font-size: clamp(13px, 3.8vw, 16px); margin: 8px 0 14px; }
     .btn { font-size: 14px; padding: 9px 20px; }
@@ -71,6 +72,14 @@
     .p2 { transform: translate(18%, -47%) rotate(8deg) scale(.9); }
     .info { right: 12px; bottom: 12px; }
     .info .caja { right: 36px; width: calc(100vw - 70px); max-width: 300px; }
+  }
+
+  /* Móvil: el «?» se coloca a la derecha del botón principal, a su misma altura (lo sitúa el script) */
+  @media (max-aspect-ratio: 2/1) {
+    .info { right: 22px; bottom: auto; }
+    .info .q { width: 40px; height: 40px; font-size: 16px; }
+    .info .caja { right: 0; bottom: 50px; width: calc(100vw - 44px); max-width: 300px; transform-origin: right bottom; }
+    .info.abajo .caja { bottom: auto; top: 50px; transform-origin: right top; }
   }
 </style>
 </head>
@@ -119,6 +128,18 @@
     info.querySelector('.caja').addEventListener('click', function (e) { e.stopPropagation(); });
     document.addEventListener('click', function () { pon(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pon(false); });
+    // En móvil, el «?» va a la altura del botón principal
+    var principal = document.querySelector('.btn'), movil = window.matchMedia('(max-aspect-ratio: 2/1)');
+    function coloca() {
+      if (movil.matches) {
+        var r = principal.getBoundingClientRect(), top = r.top + r.height / 2 - 20;
+        info.style.top = top + 'px';
+        // si no cabe encima, la caja se abre hacia abajo
+        info.classList.toggle('abajo', top < info.querySelector('.caja').offsetHeight + 60);
+      } else { info.style.top = ''; info.classList.remove('abajo'); }
+    }
+    coloca(); window.addEventListener('resize', coloca); window.addEventListener('load', coloca);
+    if (document.fonts) document.fonts.ready.then(coloca);
     window.addEventListener('blur', function () { setTimeout(function () { if (!document.hasFocus()) pon(false); }, 0); });
   })();
 </script>
