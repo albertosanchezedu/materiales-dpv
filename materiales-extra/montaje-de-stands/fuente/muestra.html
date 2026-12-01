@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Montaje de stands · Dinamización del Punto de Venta</title>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Inter";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900}
+:root{
+  --bg:#f6f5f1; --text:#1c1c1f; --text-2:#2f2f35; --muted:#5d5d66; --line:#1c1c1f14;
+  --orange:#ef8a3c; --orange-deep:#c9581a; --sage:#8fac8b; --sage-deep:#4f7350; --lilac:#ad94e6; --navy:#2f4fa3;
+  --dc-sage:#9DB59A; --dc-orange:#F07E2B; --dc-lilac:#D9C2EC;
+  --grad:linear-gradient(100deg,#e06a1c,#c9473a);
+  --crystal-bg:linear-gradient(150deg,#ffffffc7,#fff6 55%,#ffffff94);
+  --crystal-edge:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff8c;
+  --shadow:0 1px 2px #1c1c1f0a,0 14px 34px -20px #1c1c1f40;
+  --c:var(--sage-deep); --c-soft:#e7efe5;
+  --fd:"Bricolage Grotesque",Inter,sans-serif; --fb:Inter,system-ui,sans-serif;
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9d8d3}
+body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;margin:0 auto 10mm;break-after:page}
+@media print{html,body{background:none}.page{margin:0}}
+
+/* ---------- PORTADA ---------- */
+.cover{background:var(--bg)}
+.cover::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(130mm 130mm at 0% 4%,rgba(207,224,203,.75),transparent 70%),
+  radial-gradient(120mm 120mm at 104% 34%,rgba(227,216,250,.75),transparent 70%),
+  radial-gradient(140mm 110mm at 40% 104%,rgba(251,220,194,.7),transparent 70%)}
+.cbar{position:absolute;top:12mm;left:14mm;right:14mm;height:13mm;border-radius:99px;display:flex;align-items:center;gap:3mm;padding:0 5mm 0 1.6mm;
+  background:linear-gradient(#ffffffcc,#ffffff9e);border:1px solid #ffffffe6;box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f12,0 10px 26px -14px #1c1c1f4d;z-index:2}
+.cbar img{width:9.6mm;height:9.6mm;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.2px var(--navy)}
+.cbar b{font-weight:600;font-size:10.5pt}
+.cbar span{font-size:9.5pt;color:var(--muted)}
+.cbar .chip{margin-left:auto;font-size:8pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep)}
+.c-title{position:absolute;top:30mm;left:16mm;right:16mm;z-index:2}
+.eyebrow{font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:9pt;color:var(--muted)}
+.c-title h1{font-family:var(--fd);font-weight:800;letter-spacing:-.04em;line-height:.9;font-size:66pt;margin-top:5mm}
+.wgimg{display:block;height:31mm;margin-top:-2.5mm;margin-left:-.5mm}
+.c-title h1 .wg{display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .1em .04em;margin-left:-.04em}
+.c-title .sub{margin-top:6mm;font-size:13.5pt;line-height:1.45;color:#55555c;max-width:120mm}
+.c-meta{display:flex;gap:2.4mm;margin-top:7mm}
+.c-meta span{display:inline-flex;align-items:center;gap:2mm;padding:2mm 4mm;border-radius:99px;background:#ffffffbf;border:1px solid var(--line);font-size:9pt;font-weight:600}
+.c-meta i{width:2.4mm;height:2.4mm;border-radius:50%;background:var(--c)}
+.c-hero{position:absolute;left:22mm;right:22mm;bottom:22mm;height:118mm;z-index:1}
+.c-hero::after{content:"";position:absolute;left:6%;right:4%;bottom:-2mm;height:9mm;border-radius:50%;background:radial-gradient(closest-side,#1c1c1f2e,transparent);z-index:-1}
+.c-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6mm 8mm #2e23631f)}
+.c-foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);z-index:2}
+.c-foot b{font-family:var(--fd);color:var(--text);font-weight:700}
+
+/* ---------- PÁGINA INTERIOR ---------- */
+.inner{padding:20mm 14mm 24mm}
+.hdr{position:absolute;top:8mm;left:14mm;right:14mm;display:flex;gap:3mm;align-items:baseline;font-size:8pt;color:var(--muted);padding-bottom:2mm;border-bottom:1px solid var(--line)}
+.hdr b{color:var(--text);font-weight:600}
+.pie{position:absolute;left:12mm;right:12mm;bottom:7mm;height:10.5mm;border-radius:99px;display:flex;align-items:center;gap:2.6mm;padding:0 5mm 0 1.2mm;
+  background:linear-gradient(180deg,#fff,#f7f6f2);box-shadow:inset 0 1px #fff,0 0 0 1px #1c1c1f14,0 6px 14px -8px #1c1c1f40;font-size:8pt;color:var(--muted)}
+.pie img{width:8mm;height:8mm;border-radius:50%}
+.pie b{color:var(--text);font-family:var(--fd);font-weight:700;font-size:8.5pt}
+.pie .r{margin-left:auto;display:flex;gap:5mm;align-items:center}
+.pie .n{font-family:var(--fd);font-weight:800;color:var(--text);font-size:9pt}
+
+/* Historia */
+.story{display:grid;grid-template-columns:1fr 86mm;gap:5mm;align-items:stretch}
+.story .who{min-height:52mm}
+.story-box{background:#f1f6f0;border-left:1.2mm solid var(--sage-deep);border-radius:0 5mm 5mm 0;padding:5mm 6mm}
+.lbl{font-size:7.5pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-deep)}
+.story-box h2{font-family:var(--fd);font-weight:700;font-size:17pt;letter-spacing:-.02em;margin:1.5mm 0 2.5mm}
+.story-box p{font-size:10.5pt;line-height:1.55;color:var(--text-2)}
+.story-box p+p{margin-top:2mm}
+.story-box b{font-weight:600}
+
+/* Panel personaje (estilo Moodle: bocadillo + figura que sube) */
+.who{position:relative;border-radius:5mm;overflow:hidden;background:#fbfaf8;
+  box-shadow:var(--crystal-edge),0 0 0 1px #1c1c1f0d,0 14px 34px -20px #1c1c1f40;isolation:isolate;display:flex;flex-direction:column;padding:3mm 3mm 0}
+.who::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(155deg,#f3f7f1 0%,#fbfaf8 38%,#f5f0fd 68%,#fdf3ea 100%)}
+.bub{position:relative;z-index:2;background:#fff;border-radius:3.2mm;padding:2.6mm 3.2mm 3mm;box-shadow:0 10px 24px -14px #1c1c1f55,inset 0 0 0 1px var(--line)}
+.bub::after{content:"";position:absolute;bottom:-1.6mm;left:50%;margin-left:-1.6mm;width:3.2mm;height:3.2mm;background:#fff;transform:rotate(45deg);border-radius:0 0 1mm 0}
+.bub .q{font-size:6.8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7b5fc7;margin-bottom:1mm}
+.bub p{font-size:9pt;line-height:1.38;font-weight:520}
+.bub p b{color:#e06a1c;font-weight:700}
+.fig{position:relative;flex:1;min-height:30mm}
+.fig img{position:absolute;bottom:0;left:50%;height:112%;transform:translateX(-50%);filter:drop-shadow(0 2mm 3mm #2e23633d);
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 98%);mask-image:linear-gradient(to bottom,#000 78%,transparent 98%)}
+
+
+/* panel personaje horizontal: figura + bocadillo al lado */
+.who.h{display:grid;grid-template-columns:30mm 1fr;align-items:center;padding:0 4mm 0 0;gap:2mm}
+.who.h .fig{height:100%;min-height:0;position:relative}
+.who.h .fig img{position:absolute;left:50%;top:5mm;bottom:auto;height:auto;width:150%;transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 96%);mask-image:linear-gradient(to bottom,#000 70%,transparent 96%)}
+.who.h .bub::after{bottom:auto;top:50%;left:-1.5mm;margin:-1.6mm 0 0 0;border-radius:0 0 0 1mm}
+.who.h .bub p{font-size:9.6pt}
+.who.h.r{grid-template-columns:1fr 30mm;padding:0 0 0 4mm}
+.who.h.r .bub::after{left:auto;right:-1.5mm;border-radius:0 1mm 0 0}
+
+/* bloque final unificado: aprendemos de + personaje */
+.closer{position:relative;margin-top:4mm;height:48mm;border-radius:4.5mm;display:grid;grid-template-columns:54mm 1fr 40mm 30mm;gap:3.5mm;align-items:center;padding:3.5mm 1mm 0 3.5mm;
+  background:linear-gradient(150deg,#f9d3e3 0%,#f6dcef 40%,#e9dcfb 75%,#e3d6fa 100%);box-shadow:inset 0 0 0 1px #ffffffb3,0 14px 34px -20px #1c1c1f40;overflow:hidden}
+.closer .ph{height:calc(100% - 3.5mm);align-self:start;border-radius:3mm;overflow:hidden;background:#e9e9ea}
+.closer .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.closer .txt{align-self:center;padding-bottom:3.5mm}
+.closer p.lbl{color:#7b5fc7}
+.closer h4{font-family:var(--fd);font-weight:700;font-size:14pt;letter-spacing:-.02em;margin:1mm 0 1.6mm}
+.closer .txt p{font-size:8.8pt;line-height:1.42;color:var(--text-2)}
+.closer .src{margin-top:1.6mm;font-size:6pt;color:#b9b2c6;letter-spacing:.01em}
+.closer .bub{align-self:center;margin-bottom:3.5mm;padding:2.2mm 2.8mm 2.5mm}
+.closer .bub p{font-size:8.2pt;line-height:1.33}
+.closer .bub .q{font-size:6.4pt}
+.closer .bub::after{bottom:auto;top:50%;left:auto;right:-1.5mm;margin:-1.6mm 0 0 0;border-radius:0 1mm 0 0}
+.closer .fig{position:relative;height:100%;align-self:stretch}
+.closer .fig img{position:absolute;left:50%;top:3mm;height:52mm;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 2mm 3mm #2e23633d);-webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent 78%);mask-image:linear-gradient(to bottom,#000 66%,transparent 78%)}
+
+
+
+
+
+
+/* ---- componentes bloques 03–08 ---- */
+.math{position:absolute;inset:0;background:#fdf6ef;display:flex;flex-direction:column;justify-content:center;gap:2.2mm;padding:3mm 3.5mm}
+.mrow{display:grid;grid-template-columns:auto auto auto auto auto auto 1fr;align-items:center;gap:1.6mm;background:#fff;border-radius:2.4mm;padding:2mm 2.6mm;box-shadow:inset 0 0 0 1px var(--line)}
+.mrow .it{font-size:7.8pt;font-weight:600;color:var(--muted)}
+.mrow b{font-family:var(--fd);font-weight:800;font-size:12pt}
+.mrow em{font-style:normal;font-weight:800;color:var(--orange-deep)}
+.mrow s{justify-self:end;font-family:var(--fd);font-weight:700;font-size:11pt;color:#9a9aa2}
+.mrow.hi{background:#fde9d8;box-shadow:inset 0 0 0 1.4px #F07E2B}
+.mrow.hi .it{grid-column:1/6;color:var(--text);font-weight:700;font-size:9pt}
+.mrow strong{justify-self:end;font-family:var(--fd);font-weight:800;font-size:17pt;color:var(--orange-deep);letter-spacing:-.02em}
+.msave{font-size:7.6pt;font-weight:700;color:var(--orange-deep);text-align:center}
+.chips3{position:absolute;inset:0;background:#fdf6ef;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;padding:3mm}
+.c3{background:#fff;border-radius:2.6mm;padding:2.6mm;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.6mm}
+.c3 .t{align-self:flex-start;font-size:6.8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange-deep);border-radius:99px;padding:.8mm 2.2mm}
+.c3 p{font-size:8pt;line-height:1.35;color:var(--text-2)}
+.c3 b{font-family:var(--fd);font-weight:800;color:var(--text)}
+.c3 s{color:#9a9aa2;font-weight:700}
+.poster{position:absolute;inset:0;background:#efeee9;display:grid;place-items:center;padding:3mm 3mm 9mm}
+.pst{background:var(--dc-sage);border-radius:3mm;padding:3mm 4mm;display:grid;gap:2mm;justify-items:start;box-shadow:0 6px 14px -8px #0005;max-width:92%;position:relative}
+.pst .logo{font-family:var(--fd);font-weight:800;font-size:10pt;color:#fff;line-height:.9}
+.pst .logo em{font-style:normal;color:var(--dc-orange)}
+.pst .big{font-family:var(--fd);font-weight:700;font-size:11pt;line-height:1.15;color:#1c1c1f;max-width:46mm}
+.pst .small{font-size:8pt;font-weight:700;color:#1c1c1fcc;text-transform:uppercase;letter-spacing:.08em}
+.pst .qr{position:absolute;right:3mm;top:3mm;width:12mm;height:12mm;border-radius:1.5mm;background:#fff}
+.pays{display:flex;gap:1.6mm}
+.pays span{background:#fff;border-radius:99px;padding:1.4mm 3mm;font-size:9pt;font-weight:700}
+.sheet{position:absolute;inset:3mm 3mm 9mm;background:#fff;border-radius:2mm;box-shadow:0 6px 14px -8px #0004;padding:2.6mm 3mm;display:flex;flex-direction:column;gap:1mm;
+  background-image:repeating-linear-gradient(transparent 0 5.4mm,#1c1c1f14 5.4mm 5.6mm)}
+.sh-t{font-family:var(--fd);font-weight:700;font-size:9pt}
+.sh-r{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:2mm;font-size:7.6pt;min-height:4.4mm;border-bottom:1px dashed #1c1c1f22;align-items:end}
+.sh-h{font-weight:700;color:var(--muted);font-size:6.8pt;text-transform:uppercase;letter-spacing:.06em}
+.quote-card{position:absolute;inset:3mm 3mm 9mm;background:var(--dc-sage);border-radius:3mm;display:grid;place-items:center;padding:3mm 5mm}
+.quote-card p{font-family:var(--fd);font-weight:700;font-size:12.5pt;line-height:1.2;color:#1c1c1f;text-align:center}
+.steps3{position:absolute;inset:0;background:#fdf6ef;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;padding:3.5mm;align-items:center}
+.s3{background:#fff;border-radius:3mm;height:80%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;box-shadow:inset 0 0 0 1px var(--line)}
+.s3 span{width:9mm;height:9mm;border-radius:50%;background:var(--orange-deep);color:#fff;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:12pt}
+.s3 p{font-size:8.4pt;font-weight:700;text-align:center;padding:0 2mm}
+.cklist{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.ckcol{background:#fff;border-radius:4.5mm;padding:4.5mm 5mm;box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
+.ckcol .lbl{color:var(--c);margin-bottom:3mm}
+.ckcol ul{list-style:none;display:grid;gap:2.4mm}
+.ckcol li{display:grid;grid-template-columns:6.5mm 7mm 1fr;align-items:center;font-size:10pt;font-weight:500;line-height:1.3;padding:2.2mm 0;border-bottom:1px dashed #1c1c1f1f}
+.ckcol li:last-child{border-bottom:0}
+.bx{width:5mm;height:5mm;border-radius:1.4mm;border:1.6px solid var(--c)}
+.nn{font-family:var(--fd);font-weight:800;font-size:9pt;color:var(--c)}
+.ckfinal{margin-top:4mm;border-radius:3mm;padding:3mm 3.5mm;background:#f1ebfb;box-shadow:inset 0 0 0 1px #7b5fc733}
+.ckfinal b{font-family:var(--fd);font-weight:800;color:#7b5fc7;font-size:10pt}
+.ckfinal p{font-size:9pt;margin-top:1mm}
+.closer.solo{padding-left:6mm;margin-top:8mm}
+.closer h4{white-space:nowrap}
+.closer .bub{position:relative;z-index:3}
+.closer .fig{z-index:1}
+.qrcard{display:grid;grid-template-columns:24mm 1fr;gap:3mm;align-items:center;background:#fff;border-radius:3mm;padding:3mm;box-shadow:0 8px 18px -10px #0005;width:78mm}
+.qrbig{width:24mm;height:24mm;border-radius:2mm;box-shadow:0 0 0 1mm #9DB59A}
+.qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:.9;color:#4f7350}
+.qrt .logo em{font-style:normal;color:var(--dc-orange)}
+.qrt p{font-size:8pt;font-weight:600;margin:1.6mm 0 1mm;line-height:1.3}
+.qrt .ig{font-size:7.4pt;font-weight:700;color:#7b5fc7}
+.pst{padding-right:17mm}
+.pst .big{font-size:10pt}
+.pst .qr{top:auto;bottom:3mm}
+.ckcol li{font-size:11pt;padding:3.4mm 0}
+.ckfinal{padding:4mm 4mm}
+.ckfinal p{font-size:10pt}
+
+/* Mapa del capítulo */
+.map-h{display:flex;align-items:baseline;justify-content:space-between;margin:10mm 0 4.5mm}
+.map-h h3{font-family:var(--fd);font-weight:700;font-size:15pt;letter-spacing:-.02em}
+.map-h span{font-size:8.5pt;color:var(--muted)}
+.part{border-radius:5mm;padding:4.4mm;margin-bottom:4.5mm;background:color-mix(in srgb,var(--c) 7%,white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent)}
+.part-h{display:flex;align-items:center;gap:2.5mm;margin:0 0 3mm 1mm}
+.part-h .tag{padding:1.2mm 3.2mm;border-radius:99px;background:var(--c);color:#fff;font-size:7.5pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.part-h b{font-family:var(--fd);font-weight:700;font-size:12.5pt;letter-spacing:-.01em}
+.part-h span{font-size:8.5pt;color:var(--muted)}
+.tiles{display:grid;gap:2.6mm}
+.tiles.t5{grid-template-columns:repeat(5,1fr)}.tiles.t3{grid-template-columns:repeat(3,1fr)}
+.tile{background:#fff;border-radius:3.4mm;padding:5.5mm 3.6mm 7mm;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);display:grid;gap:1.6mm;align-content:start}
+.tile .ic{width:10.5mm;height:10.5mm;border-radius:2.4mm;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,white);color:var(--c)}
+.tile .ic svg{width:5mm;height:5mm}
+.tile .nm{font-family:var(--fd);font-weight:800;font-size:9pt;color:var(--c)}
+.tile h4{font-family:var(--fd);font-weight:700;font-size:11pt;line-height:1.1;letter-spacing:-.01em}
+.tile p{font-size:8.4pt;line-height:1.35;color:var(--muted)}
+.part.end{display:flex;align-items:center;gap:4mm}
+.part.end .tile{flex:1;grid-template-columns:auto 1fr;align-items:center;column-gap:3mm}
+
+.legend{margin-top:5mm;padding-top:4mm;border-top:1px dashed #1c1c1f26}
+.lg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:2.6mm}
+.lg{display:flex;gap:2.4mm;align-items:flex-start}
+.lg-ic{flex:0 0 9mm;height:9mm;border-radius:2.6mm;display:grid;place-items:center;font-family:var(--fd);font-weight:800;font-size:10pt;overflow:hidden}
+.lg-av{background:linear-gradient(150deg,#e3d8fa,#fbdcc2)}.lg-av img{width:150%;margin-top:30%}
+.lg b{font-family:var(--fd);font-weight:700;font-size:9.5pt}
+.lg p{font-size:7.6pt;line-height:1.35;color:var(--muted);margin-top:.6mm}
+/* ---------- BLOQUE ---------- */
+.band{position:relative;border-radius:5mm;padding:5mm 6mm 5mm 5mm;display:grid;grid-template-columns:auto 1fr auto;gap:4.5mm;align-items:center;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--c) 12%,white),color-mix(in srgb,var(--c) 4%,white));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+.band .num{font-family:var(--fd);font-weight:800;font-size:40pt;line-height:.8;letter-spacing:-.05em;color:var(--c)}
+.band .lbl{color:var(--c)}
+.band h2{font-family:var(--fd);font-weight:700;font-size:21pt;letter-spacing:-.03em;line-height:1;margin-top:1mm}
+.band .key{display:flex;flex-direction:column;align-items:center;justify-content:center;width:27mm;height:27mm;border-radius:50%;background:#fff;box-shadow:var(--shadow),0 0 0 1.5mm color-mix(in srgb,var(--c) 16%,transparent);text-align:center}
+.band .key b{font-family:var(--fd);font-weight:800;font-size:17pt;line-height:.95;letter-spacing:-.03em}
+.band .key span{font-size:6.8pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.8mm}
+.lead{font-size:11pt;line-height:1.45;color:var(--text-2);margin:4mm 1mm 4mm;max-width:150mm}
+.lead b{font-weight:700;color:var(--orange-deep)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.tip{background:#fff;border-radius:4.5mm;box-shadow:var(--shadow),inset 0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.tip-h{display:flex;gap:2.6mm;align-items:baseline;padding:3.6mm 4mm 0}
+.tip-h .n{font-family:var(--fd);font-weight:800;font-size:15pt;color:var(--c);letter-spacing:-.03em}
+.tip-h h3{font-family:var(--fd);font-weight:700;font-size:12.5pt;letter-spacing:-.02em;line-height:1.1}
+.tip>p{font-size:8.8pt;line-height:1.4;color:var(--muted);padding:1.2mm 4mm 3mm 4mm}
+.vis{position:relative;margin:auto 3mm 3mm;border-radius:3mm;overflow:hidden;height:44mm;background:#efeee9}
+.vis img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.pin{position:absolute;display:inline-flex;align-items:center;gap:1.4mm;padding:1.3mm 2.8mm;border-radius:99px;font-size:7.6pt;font-weight:700;white-space:nowrap;
+  background:#ffffffeb;box-shadow:0 4px 12px -4px #0000004d,inset 0 0 0 1px #fff;color:var(--text)}
+.pin i{width:2mm;height:2mm;border-radius:50%;background:var(--dc-orange);box-shadow:0 0 0 1mm #f07e2b33}
+.arrow{position:absolute;overflow:visible}
+.ring{position:absolute;border:.6mm solid #fff;border-radius:3mm;box-shadow:0 0 0 .6mm var(--dc-orange),0 0 14px #f07e2b80}
+
+/* señales sí/no */
+.signs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3mm;padding:3mm;background:#efeee9}
+.sgn{border-radius:2.4mm;padding:3mm 3mm 2.4mm;display:flex;flex-direction:column;gap:1.6mm;position:relative;background:#fff;box-shadow:0 4px 10px -6px #0004}
+.sgn .mk{position:absolute;top:-1.8mm;right:-1.8mm;width:6mm;height:6mm;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:9pt}
+.sgn.no .mk{background:#d9534f}.sgn.yes .mk{background:var(--sage-deep)}
+.sgn.no{opacity:.92}
+.sgn.no p{font-size:5.6pt;line-height:1.3;color:#666}
+.sgn.no h5{font-size:7pt;font-weight:600;color:#888}
+.sgn.yes{background:var(--dc-sage);align-items:flex-start;gap:2mm}
+.sgn.yes .logo{font-family:var(--fd);font-weight:800;font-size:13pt;letter-spacing:-.02em;color:#fff;line-height:.9}
+.sgn.yes .logo em{font-style:normal;color:var(--dc-orange)}
+.sgn.yes .cl{font-size:8pt;font-weight:600;color:#1c1c1f;line-height:1.25}
+.sgn .cap{margin-top:auto;font-size:6.4pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a8a90}
+.sgn.yes .cap{color:#1c1c1fb3}
+.sgn-cap{position:absolute;bottom:2mm;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:7pt;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+
+/* prueba 3 metros */
+.test{position:absolute;inset:0;background:linear-gradient(180deg,#f3f6f2,#efeee9);display:flex;align-items:center;justify-content:space-between;padding:0 6mm}
+.test .eye,.test .st{display:grid;justify-items:center;gap:1.5mm;font-size:7pt;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.test .eye div{width:15mm;height:15mm;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.test .mid{flex:1;display:grid;justify-items:center;gap:1mm;margin:0 3mm}
+.test .mid b{font-family:var(--fd);font-weight:800;font-size:22pt;color:var(--c);letter-spacing:-.03em;line-height:1}
+.test .mid svg{width:100%;height:5mm}
+.test .mid span{font-size:7.5pt;font-weight:700;background:#fff;border-radius:99px;padding:1mm 2.6mm;box-shadow:var(--shadow)}
+.checks{position:absolute;left:3.5mm;right:3.5mm;bottom:3mm;display:flex;gap:1.6mm;justify-content:center}
+.checks span{font-size:7pt;font-weight:600;background:#fff;border-radius:99px;padding:1mm 2.4mm;box-shadow:inset 0 0 0 1px var(--line)}
+
+.diag{position:absolute;inset:0}
+.diag svg{display:block}
+/* fila inferior: aprendemos de + Alberto */
+.bottom{display:grid;grid-template-columns:1fr 84mm;gap:4mm;margin-top:3.5mm;height:47mm}
+.learn{border-radius:4.5mm;display:grid;grid-template-columns:36mm 1fr;gap:4mm;padding:3.5mm;align-items:center;
+  background:linear-gradient(150deg,#f9d3e3 0%,#f6dcef 40%,#e9dcfb 75%,#e3d6fa 100%);
+  box-shadow:var(--crystal-edge),0 0 0 1px #1c1c1f0f,0 14px 34px -20px #1c1c1f40}
+.learn .ph{height:100%;border-radius:3mm;overflow:hidden;background:#e9e9ea}
+.learn .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.learn .lbl{color:#7b5fc7}
+.learn h4{font-family:var(--fd);font-weight:700;font-size:15pt;letter-spacing:-.02em;margin:1mm 0 2mm}
+.learn p{font-size:9pt;line-height:1.45;color:var(--text-2)}
+.learn .src{margin-top:2.5mm;font-size:7.2pt;color:var(--muted)}
+.bottom .who{height:100%}
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · PORTADA ============ -->
+<section class="page cover">
+    <div class="c-title">
+    <p class="eyebrow">Dinamización del Punto de Venta · Capítulo especial</p>
+    <h1>¿Cómo monto<br><img class="wgimg" src="img/titulo.png" alt="mi stand?"></h1>
+    <p class="sub">Trucos de profesional para que tu stand se vea, se entienda… y venda.</p>
+    <div class="c-meta"><span><i></i>Tips de montaje</span><span><i style="background:var(--dc-orange)"></i>Tips de venta</span><span><i style="background:var(--lilac)"></i>Checklist final</span></div>
+  </div>
+  <div class="c-hero"><img src="img/portada_cut1.png" alt="Aitana presenta su stand de Distrito Cero"></div>
+  <div class="c-foot"><span><b>Alberto Sánchez Cabanillas</b> · albertoideando.com · CC BY-NC-ND 4.0</span><span>✦ Imágenes generadas con IA</span></div>
+</section>
+
+<!-- ============ 2 · HISTORIA + MAPA ============ -->
+<section class="page inner">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+
+  <div class="story">
+    <div class="story-box">
+      <p class="lbl">La historia</p>
+      <h2>Tres metros para enamorar</h2>
+      <p>Mercadillo navideño del barrio. <b>40 puestos</b>, una mesa de <b>3 metros</b> y casi cero euros. A Aitana le toca montar el stand de Distrito Cero.</p>
+    </div>
+    <aside class="who h r">
+      <div class="bub"><p class="q">Aitana</p><p>Tengo <b>tres segundos</b> para que alguien se pare. ¿Me ayudáis?</p></div>
+      <div class="fig"><img src="img/AIT_04.png" alt=""></div>
+    </aside>
+  </div>
+
+  <div class="map-h"><h3>Tu mapa del capítulo</h3><span>Primero lo montas. Luego lo vendes.</span></div>
+
+  <div class="part" style="--c:var(--sage-deep)">
+    <div class="part-h"><span class="tag">Parte 1</span><b>Tips de montaje</b><span>· Que tu stand se vea y se entienda</span></div>
+    <div class="tiles t5">
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/></svg></div><span class="nm">01</span><h4>Primera impresión</h4><p>3 segundos, 3 metros.</p></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h18v3H3zM5 12v8M19 12v8M7 12v4h10v-4"/></svg></div><span class="nm">02</span><h4>La mesa, tu escaparate</h4><p>Mantel, frontal y trastienda.</p></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 20V12M12 20V5M17 20V9"/></svg></div><span class="nm">03</span><h4>Verticalidad</h4><p>Ambiente, ojos y mano.</p></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="18" height="8" rx="1.5"/></svg></div><span class="nm">04</span><h4>Orden en bloques</h4><p>Base, capas y secciones.</p></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3Z"/></svg></div><span class="nm">05</span><h4>Ambiente</h4><p>Luz cálida y decoración.</p></div>
+    </div>
+  </div>
+
+  <div class="part" style="--c:var(--orange-deep)">
+    <div class="part-h"><span class="tag">Parte 2</span><b>Tips de venta</b><span>· Que se paren, compren y vuelvan</span></div>
+    <div class="tiles t3">
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><span class="nm">06</span><h4>Precios que venden</h4><p>Visibles, packs y trucos.</p></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></div><span class="nm">07</span><h4>Que no se vayan sin dejar rastro</h4><p>QR y algo a cambio.</p></div>
+      <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><span class="nm">08</span><h4>Tips de venta</h4><p>Lo que dices y lo que no.</p></div>
+    </div>
+  </div>
+
+  <div class="part end" style="--c:#7b5fc7">
+    <div class="part-h" style="margin:0 0 0 1mm"><span class="tag">Checklist final</span></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div><div><h4>Checklist del stand</h4><p>10 casillas para revisar antes de abrir.</p></div></div>
+  </div>
+
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">2</span></span></div>
+</section>
+
+<!-- ============ 3 · BLOQUE 01 ============ -->
+<section class="page inner" style="--c:var(--sage-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+
+  <div class="band">
+    <span class="num">01</span>
+    <div><p class="lbl">Parte 1 · Tips de montaje</p><h2>La primera impresión</h2></div>
+    <div class="key"><b>3 s<br>3 m</b><span>la regla</span></div>
+  </div>
+  <p class="lead">Quien pasa decide en <b>3 segundos</b> si se para. Desde <b>3 metros</b> tiene que entender qué vendes y quién eres.</p>
+
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Un ancla que se vea de lejos</h3></div>
+      <p>Una pieza alta o un bloque de color que pare al que pasa.</p>
+      <div class="vis"><img src="img/f19b.jpg" style="object-position:50% 30%" alt="Dos carteles enrollables altos detrás de la mesa de un puesto de tés">
+        <span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Carteles altos: se ven desde el pasillo</span>
+      </div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Tu nombre, arriba</h3></div>
+      <p>Por encima de las cabezas: aunque haya gente, no se tapa.</p>
+      <div class="vis"><img src="img/f16.jpg" alt="Cartel luminoso con el nombre de la marca colocado en alto sobre el puesto">
+        <span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Nombre en alto</span>
+      </div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Una frase, no un párrafo</h3></div>
+      <p>Qué vendes y por qué tú. Se lee en 5 segundos.</p>
+      <div class="vis"><div class="signs">
+        <div class="sgn no"><span class="mk">✕</span><h5>Bienvenidos a nuestro puesto</h5><p>Somos una marca nacida en Madrid que diseña y personaliza ropa urbana de forma artesanal, con mucho cariño…</p><span class="cap">No se lee</span></div>
+        <div class="sgn yes"><span class="mk">✓</span><span class="logo">DISTRITO<br>CERO <em>★</em></span><span class="cl">Sudaderas pintadas a mano en Madrid</span><span class="cap">Se lee de un vistazo</span></div>
+      </div></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>La prueba de los 3 metros</h3></div>
+      <p>Aléjate, cuenta hasta 3 y responde a tres preguntas.</p>
+      <div class="vis"><div class="test">
+        <div class="eye"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4f7350" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/></svg></div>Tú</div>
+        <div class="mid"><b>3 m</b><svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M2 5h96M2 5l5-4M2 5l5 4M98 5l-5-4M98 5l-5 4" fill="none" stroke="#4f7350" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span>1… 2… 3</span></div>
+        <div class="st"><div style="width:15mm;height:15mm;border-radius:3mm;background:var(--dc-sage);display:grid;place-items:center;box-shadow:var(--shadow)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 9h18v3H3zM5 12v8M19 12v8"/></svg></div>Tu stand</div>
+      </div><div class="checks"><span>¿Qué vendo?</span><span>¿Cómo me llamo?</span><span>¿Qué es lo mejor?</span></div></div>
+    </article>
+  </div>
+
+  <div class="closer" style="grid-template-columns:35mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/ref_starbucks.jpg" style="object-position:50% 50%" alt="Cartel de caballete de Starbucks en la puerta"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>Starbucks</h4><p>Su cartel en la puerta: <b>una bebida, una foto y tres palabras</b>. Lo lees andando.</p><p class="src">Referencia: Starbucks España</p></div>
+    <div class="bub"><p class="q">Alberto</p><p>Si en <b>3 segundos</b> no saben qué vendes, ya están en el puesto de al lado.</p></div>
+    <div class="fig"><img src="img/ALB_01.png" alt=""></div>
+  </div>
+
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">3</span></span></div>
+</section>
+
+<!-- ============ 4 · BLOQUE 02 ============ -->
+<section class="page inner" style="--c:var(--sage-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+
+  <div class="band">
+    <span class="num">02</span>
+    <div><p class="lbl">Parte 1 · Tips de montaje</p><h2>La mesa, tu escaparate</h2></div>
+    <div class="key"><b>0</b><span>patas<br>a la vista</span></div>
+  </div>
+  <p class="lead">Tu mesa no es un mueble: es <b>tu tienda</b>. Lo que no vende, <b>no se ve</b>.</p>
+
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Mantel hasta el suelo</h3></div>
+      <p>Tapa patas, cajas y mochilas. Parece una tienda, no un camping.</p>
+      <div class="vis"><img src="img/f28.jpg" style="object-position:50% 60%" alt="Mesa con faldón blanco plisado que llega hasta el suelo">
+        <span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Faldón hasta el suelo</span>
+      </div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>El frente también vende</h3></div>
+      <p>Tu nombre en el frontal de la mesa: se ve aunque la gente tape lo de arriba.</p>
+      <div class="vis"><img src="img/f23.jpg" style="object-position:50% 40%" alt="Mesa con frontal de madera y el nombre de la marca en el centro">
+        <span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Marca en el frontal</span>
+      </div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Debajo, tu trastienda</h3></div>
+      <p>Stock, bolsas y cambio, ordenados y a mano. El cliente no los ve.</p>
+      <div class="vis"><div class="diag">
+        <svg viewBox="0 -26 300 186" width="100%" height="100%" aria-hidden="true">
+          <rect x="-50" y="-30" width="400" height="200" fill="#f3f6f2"/>
+          <line x1="20" y1="142" x2="280" y2="142" stroke="#1c1c1f26" stroke-width="2"/>
+          <rect x="40" y="48" width="200" height="8" rx="2" fill="#9DB59A"/>
+          <path d="M40 56 V142" stroke="#9DB59A" stroke-width="4" stroke-dasharray="6 5"/>
+          <rect x="54" y="98" width="46" height="44" rx="4" fill="#d8c3a5" stroke="#b79b77"/>
+          <rect x="106" y="110" width="40" height="32" rx="4" fill="#D9C2EC" stroke="#b39bd1"/>
+          <rect x="152" y="104" width="44" height="38" rx="4" fill="#d8c3a5" stroke="#b79b77"/>
+          <rect x="202" y="118" width="30" height="24" rx="4" fill="#F07E2B" opacity=".85"/>
+          <text x="77" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#5b4630" font-family="Inter">Stock</text>
+          <text x="126" y="130" font-size="10" font-weight="700" text-anchor="middle" fill="#5d4a7a" font-family="Inter">Bolsas</text>
+          <text x="174" y="127" font-size="10" font-weight="700" text-anchor="middle" fill="#5b4630" font-family="Inter">Cajas</text>
+          <text x="217" y="134" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter">€</text>
+          <rect x="70" y="30" width="22" height="18" rx="3" fill="#9DB59A" opacity=".6"/><rect x="120" y="22" width="30" height="26" rx="3" fill="#D9C2EC"/><rect x="170" y="34" width="24" height="14" rx="3" fill="#F07E2B" opacity=".7"/>
+          <path d="M16 52 C10 80 10 110 16 140" stroke="#4f7350" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="pin" style="left:2.5mm;top:2.5mm"><i></i>Mantel por delante</span>
+        <span class="pin" style="right:2.5mm;top:2.5mm"><i style="background:var(--sage-deep);box-shadow:0 0 0 1mm #4f735033"></i>Tú, por detrás</span>
+      </div></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Que la mesa no sea un muro</h3></div>
+      <p>Mesa en L y tú de pie a un lado: el cliente entra sin sentirse en una entrevista.</p>
+      <div class="vis"><div class="signs">
+        <div class="sgn no"><span class="mk">✕</span><svg viewBox="0 0 120 92" width="100%" height="82%" aria-hidden="true">
+<rect x="8" y="34" width="104" height="14" rx="3" fill="#bdbdc4"/>
+<text x="60" y="44" font-size="7.5" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter" letter-spacing=".6">MESA</text>
+<g><circle cx="60" cy="12" r="7" fill="#8a8a90"/><text x="60" y="28" font-size="10" font-weight="700" text-anchor="middle" fill="#6a6a72" font-family="Inter">Cliente</text></g>
+<g><circle cx="60" cy="64" r="7" fill="#5d5d66"/><text x="60" y="83" font-size="10" font-weight="700" text-anchor="middle" fill="#5d5d66" font-family="Inter">Tú, sentado</text></g>
+<path d="M30 22 L30 30 M90 22 L90 30" stroke="#d9534f" stroke-width="2.5" stroke-linecap="round"/>
+</svg><span class="cap">Un muro: no se acercan</span></div>
+        <div class="sgn yes"><span class="mk">✓</span><svg viewBox="0 0 120 92" width="100%" height="82%" aria-hidden="true">
+<rect x="8" y="12" width="70" height="14" rx="3" fill="#fff"/>
+<rect x="64" y="12" width="14" height="50" rx="3" fill="#fff"/>
+<text x="36" y="22" font-size="7.5" font-weight="800" text-anchor="middle" fill="#4f7350" font-family="Inter" letter-spacing=".6">MESA</text>
+<g><circle cx="98" cy="22" r="7" fill="#1c1c1f"/><text x="98" y="41" font-size="10" font-weight="700" text-anchor="middle" fill="#1c1c1f" font-family="Inter">Tú, de pie</text></g>
+<g><circle cx="30" cy="52" r="7" fill="#F07E2B"/><text x="30" y="71" font-size="10" font-weight="700" text-anchor="middle" fill="#1c1c1f" font-family="Inter">Cliente</text></g>
+<path d="M42 48 q10-6 16-14" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg><span class="cap">En L: pueden entrar y tocar</span></div>
+      </div></div>
+    </article>
+  </div>
+
+  <div class="closer">
+    <div class="ph"><img src="img/f53.jpg" alt="Mesa con mantel y dos cestas de mimbre debajo con producto"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>El Corte Inglés</h4><p>Debajo de la mesa, <b>cestas de mimbre</b> con más producto: un segundo escaparate.</p><p class="src">Referencia: El Corte Inglés</p></div>
+    <div class="bub"><p class="q">Aitana</p><p>Las cajas, <b>bajo el mantel</b>. Lo que se ve, siempre bonito.</p></div>
+    <div class="fig"><img src="img/AIT_02.png" alt=""></div>
+  </div>
+
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">4</span></span></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="page inner" style="--c:var(--sage-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">03</span>
+    <div><p class="lbl">Parte 1 · Tips de montaje</p><h2>Verticalidad</h2></div>
+    <div class="key"><b>3</b><span>alturas</span></div>
+  </div>
+  <p class="lead">Lo plano no se ve. <b>Arriba</b> atrae, <b>a los ojos</b> se vende y <b>a mano</b> se coge.</p>
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Tres alturas, tres trabajos</h3></div>
+      <p>Cada altura tiene su misión. No pongas todo al mismo nivel.</p>
+      <div class="vis"><div class="diag"><svg viewBox="0 0 300 150" width="100%" height="100%" aria-hidden="true">
+<rect x="0" y="0" width="300" height="150" fill="#f3f6f2"/>
+<rect x="0" y="0" width="300" height="46" fill="#e7efe5"/><rect x="0" y="46" width="300" height="52" fill="#f8efe4"/><rect x="0" y="98" width="300" height="52" fill="#f1ebfb"/>
+<rect x="84" y="8" width="94" height="18" rx="3" fill="#9DB59A"/><text x="131" y="21" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter">DISTRITO CERO ★</text>
+<rect x="114" y="58" width="36" height="26" rx="3" fill="#fff" stroke="#F07E2B" stroke-width="2"/><path d="M120 76 q12-14 24 0" stroke="#D9C2EC" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="70" y="112" width="30" height="22" rx="3" fill="#9DB59A"/><rect x="106" y="116" width="26" height="18" rx="3" fill="#D9C2EC"/><rect x="138" y="114" width="30" height="20" rx="3" fill="#9DB59A"/><rect x="174" y="118" width="22" height="16" rx="3" fill="#F07E2B" opacity=".8"/>
+<text x="12" y="27" font-size="11" font-weight="800" fill="#4f7350" font-family="Bricolage Grotesque">Arriba</text><text x="288" y="27" font-size="9" font-weight="600" text-anchor="end" fill="#4f7350" font-family="Inter">marca y ambiente</text>
+<text x="12" y="76" font-size="11" font-weight="800" fill="#c9581a" font-family="Bricolage Grotesque">Ojos</text><text x="288" y="76" font-size="9" font-weight="600" text-anchor="end" fill="#c9581a" font-family="Inter">la pieza estrella</text>
+<text x="12" y="128" font-size="11" font-weight="800" fill="#7b5fc7" font-family="Bricolage Grotesque">Mano</text><text x="288" y="128" font-size="9" font-weight="600" text-anchor="end" fill="#7b5fc7" font-family="Inter">lo que se coge</text>
+</svg></div></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Escalones con lo que tengas</h3></div>
+      <p>Cajas, bandejas o libros debajo del mantel crean niveles.</p>
+      <div class="vis"><img src="img/f46.jpg" style="object-position:50% 40%" alt="Puesto con bandejas de madera a distintas alturas"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Bandejas y cajas = escalones</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>La pirámide</h3></div>
+      <p>Lo alto en el centro y bajando hacia los lados. Tu pieza estrella, arriba.</p>
+      <div class="vis"><img src="img/f_piramide.jpg" style="object-position:50% 35%" alt="Cajas de madera en pirámide con una zapatilla arriba"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Lo mejor, en lo más alto</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Usa el aire</h3></div>
+      <p>Sube el producto hacia arriba: más a la vista sin ocupar mesa.</p>
+      <div class="vis"><img src="img/f_aire.jpg" style="object-position:50% 30%" alt="Láminas enmarcadas colocadas unas sobre otras hacia arriba detrás de la mesa"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Láminas hacia arriba</span></div>
+    </article>
+  </div>
+  <div class="closer" style="grid-template-columns:54mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/f80.jpg" style="object-position:50% 50%" alt="Mesas escalonadas llenas de producto navideño en una tienda"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>Flying Tiger</h4><p>Mesas a <b>distintas alturas</b>: el producto sube como una escalera.</p><p class="src">Referencia: Flying Tiger</p></div>
+    <div class="bub"><p class="q">Alberto</p><p>Si todo está a la misma altura, el ojo <b>no se para</b> en nada.</p></div>
+    <div class="fig" style="left:-10mm"><img src="img/ALB_03.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">5</span></span></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="page inner" style="--c:var(--sage-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">04</span>
+    <div><p class="lbl">Parte 1 · Tips de montaje</p><h2>Orden en bloques</h2></div>
+    <div class="key"><b>1</b><span>stand,<br>1 marca</span></div>
+  </div>
+  <p class="lead">Como en diseño gráfico: <b>una base</b> que lo une todo y <b>bloques</b> encima. Así todo parece de la misma marca.</p>
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Una base que lo une</h3></div>
+      <p>Escalones iguales: en uno las tazas, en otro las latas. Distinto producto, misma marca.</p>
+      <div class="vis"><img src="img/f_base.jpg" style="object-position:50% 40%" alt="Dos escaleras blancas de exposición, una con tazas y bolsas y otra con latas de té"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Mismo escalón, distinto producto</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Secciones claras</h3></div>
+      <p>Cada familia en su zona. Que el cliente encuentre sin preguntar.</p>
+      <div class="vis"><div class="diag"><svg viewBox="0 0 300 150" width="100%" height="100%" aria-hidden="true">
+<rect x="0" y="0" width="300" height="150" fill="#f3f6f2"/>
+<text x="150" y="20" font-size="9" font-weight="700" text-anchor="middle" fill="#5d5d66" font-family="Inter" letter-spacing="1">TU MESA VISTA DESDE ARRIBA</text>
+<rect x="20" y="32" width="260" height="92" rx="6" fill="#fff" stroke="#1c1c1f1f"/>
+<rect x="28" y="40" width="74" height="76" rx="4" fill="#9DB59A"/><rect x="108" y="40" width="58" height="76" rx="4" fill="#D9C2EC"/><rect x="172" y="40" width="50" height="76" rx="4" fill="#F07E2B" opacity=".85"/><rect x="228" y="40" width="44" height="76" rx="4" fill="#e8e2d6"/>
+<text x="65" y="82" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter">Sudaderas</text>
+<text x="137" y="82" font-size="10" font-weight="800" text-anchor="middle" fill="#5d4a7a" font-family="Inter">Zapatillas</text>
+<text x="197" y="82" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" font-family="Inter">Gorras</text>
+<text x="250" y="82" font-size="10" font-weight="800" text-anchor="middle" fill="#6b5a3e" font-family="Inter">Parches</text>
+<text x="150" y="141" font-size="9" font-weight="600" text-anchor="middle" fill="#5d5d66" font-family="Inter">El cliente busca por familias</text>
+</svg></div></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Agrupa por color</h3></div>
+      <p>Un degradado de color guía la mirada de un lado a otro.</p>
+      <div class="vis"><img src="img/f_color.jpg" style="object-position:50% 40%" alt="Mesa con mantel verde, vasos verdes y cestas de mimbre a juego"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Verde con verde, mimbre con mimbre</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Deja respirar</h3></div>
+      <p>Menos producto, mejor colocado. El resto, en tu trastienda.</p>
+      <div class="vis"><div class="signs">
+        <div class="sgn no"><span class="mk">✕</span><svg viewBox="0 0 120 70" width="100%" height="72%" aria-hidden="true"><rect x="6" y="18" width="108" height="40" rx="4" fill="#cfcfd4"/><rect x="12" y="24" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="23" y="24" width="10" height="8" rx="1.5" fill="#D9C2EC"/><rect x="34" y="24" width="10" height="8" rx="1.5" fill="#F07E2B"/><rect x="45" y="24" width="10" height="8" rx="1.5" fill="#bdbdc4"/><rect x="56" y="24" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="67" y="24" width="10" height="8" rx="1.5" fill="#F07E2B"/><rect x="78" y="24" width="10" height="8" rx="1.5" fill="#D9C2EC"/><rect x="89" y="24" width="10" height="8" rx="1.5" fill="#bdbdc4"/><rect x="100" y="24" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="12" y="34" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="23" y="34" width="10" height="8" rx="1.5" fill="#D9C2EC"/><rect x="34" y="34" width="10" height="8" rx="1.5" fill="#F07E2B"/><rect x="45" y="34" width="10" height="8" rx="1.5" fill="#bdbdc4"/><rect x="56" y="34" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="67" y="34" width="10" height="8" rx="1.5" fill="#F07E2B"/><rect x="78" y="34" width="10" height="8" rx="1.5" fill="#D9C2EC"/><rect x="89" y="34" width="10" height="8" rx="1.5" fill="#bdbdc4"/><rect x="100" y="34" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="12" y="44" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="23" y="44" width="10" height="8" rx="1.5" fill="#D9C2EC"/><rect x="34" y="44" width="10" height="8" rx="1.5" fill="#F07E2B"/><rect x="45" y="44" width="10" height="8" rx="1.5" fill="#bdbdc4"/><rect x="56" y="44" width="10" height="8" rx="1.5" fill="#9DB59A"/><rect x="67" y="44" width="10" height="8" rx="1.5" fill="#F07E2B"/><rect x="78" y="44" width="10" height="8" rx="1.5" fill="#D9C2EC"/><rect x="89" y="44" width="10" height="8" rx="1.5" fill="#bdbdc4"/><rect x="100" y="44" width="10" height="8" rx="1.5" fill="#9DB59A"/></svg><span class="cap">Todo junto: no se ve nada</span></div>
+        <div class="sgn yes"><span class="mk">✓</span><svg viewBox="0 0 120 70" width="100%" height="72%" aria-hidden="true"><rect x="6" y="18" width="108" height="40" rx="4" fill="#fff"/><rect x="16" y="28" width="22" height="20" rx="2" fill="#9DB59A"/><rect x="49" y="24" width="22" height="24" rx="2" fill="#D9C2EC"/><rect x="82" y="30" width="22" height="18" rx="2" fill="#F07E2B"/></svg><span class="cap">Pocos y con aire: se ve todo</span></div>
+      </div></div>
+    </article>
+  </div>
+  <div class="closer" style="grid-template-columns:54mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/ref_malvon_vitrina2.jpg" style="object-position:50% 50%" alt="Vitrina de Empanadas Malvón con las empanadas en filas y sus carteles"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>Empanadas Malvón</h4><p>Su vitrina tiene <b>siempre el mismo orden</b>: cada sabor en su sitio. El cliente lo encuentra a la primera.</p><p class="src">Referencia: Empanadas Malvón</p></div>
+    <div class="bub"><p class="q">Aitana</p><p>Sudaderas con sudaderas, gorras con gorras. Y todo <b>verde, lila y naranja</b>.</p></div>
+    <div class="fig"><img src="img/AIT_01.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">6</span></span></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="page inner" style="--c:var(--sage-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">05</span>
+    <div><p class="lbl">Parte 1 · Tips de montaje</p><h2>Ambiente</h2></div>
+    <div class="key"><b>Luz</b><span>cálida</span></div>
+  </div>
+  <p class="lead">La luz y la decoración hacen que tu stand <b>apetezca</b>. Sin tapar nunca el producto.</p>
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Trae tu propia luz</h3></div>
+      <p>La luz de la nave es gris. Unos flexos o una guirnalda cálida lo cambian todo.</p>
+      <div class="vis"><img src="img/f_luz.jpg" style="object-position:50% 40%" alt="Puesto de collares con flexos propios iluminando cada pieza"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Focos propios sobre cada pieza</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Luz a la estrella</h3></div>
+      <p>Un flexo o un foco pequeño sobre lo que más quieres vender.</p>
+      <div class="vis"><img src="img/f23b.jpg" style="object-position:50% 30%" alt="Flexos que iluminan joyas sobre una mesa"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Flexo al producto</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Decora sin tapar</h3></div>
+      <p>Plantas, ramas o cartulinas que acompañan. El producto manda.</p>
+      <div class="vis"><img src="img/f_planta.jpg" style="object-position:50% 50%" alt="Planta de eucalipto junto a las cajas del stand de Distrito Cero"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Una planta al lado, no delante</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Monta una escena</h3></div>
+      <p>Enseña cómo se usa: una mesa de Navidad, no un almacén.</p>
+      <div class="vis"><img src="img/f52.jpg" style="object-position:50% 35%" alt="Mesa con mantel de cuadros, vajilla navideña y cesta"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Una escena, no un almacén</span></div>
+    </article>
+  </div>
+  <div class="closer" style="grid-template-columns:54mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/f63w.jpg" style="object-position:40% 50%" alt="Caseta de madera con adornos colgando y luz cálida"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>Mercados navideños</h4><p><b>Luz cálida</b> y adornos colgando: la caseta brilla como un farol.</p><p class="src">Referencia: mercados navideños</p></div>
+    <div class="bub"><p class="q">Alberto</p><p>Con la luz de la nave todo parece gris. Con la tuya, <b>parece un regalo</b>.</p></div>
+    <div class="fig" style="left:-10mm"><img src="img/ALB_06.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">7</span></span></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="page inner" style="--c:var(--orange-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">06</span>
+    <div><p class="lbl">Parte 2 · Tips de venta</p><h2>Precios que venden</h2></div>
+    <div class="key"><b>100 %</b><span>a la vista</span></div>
+  </div>
+  <p class="lead">Si tienen que preguntar el precio, <b>muchos se van</b>. Y los que se quedan, regatean.</p>
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Siempre a la vista</h3></div>
+      <p>Un precio por producto o un cartel por grupo. Junto a lo que vendes.</p>
+      <div class="vis"><img src="img/f82.jpg" style="object-position:50% 50%" alt="Productos con etiquetas de precio grandes y claras"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Un precio por producto</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Packs con la cuenta hecha</h3></div>
+      <p>Junta productos que van bien y ponles un precio redondo.</p>
+      <div class="vis"><div class="math">
+  <div class="mrow"><span class="it">Sudadera</span><b>90 €</b><em>+</em><span class="it">Gorra</span><b>25 €</b><em>=</em><s>115 €</s></div>
+  <div class="mrow hi"><span class="it">Pack Distrito Cero</span><em></em><span></span><span></span><em></em><strong>105 €</strong></div>
+  <p class="msave">Te ahorras 10 €. Y no tienen que calcular nada.</p>
+</div></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Ofertas que se entienden</h3></div>
+      <p>«4 por 15 €» se entiende andando. «–17 %», no.</p>
+      <div class="vis"><img src="img/f76z2.jpg" style="object-position:50% 50%" alt="Cartel rojo de 4 por 15 euros sobre un expositor"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Oferta en un vistazo</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Juega con el precio</h3></div>
+      <p>Tres trucos de psicología que usan las tiendas.</p>
+      <div class="vis"><div class="chips3">
+  <div class="c3"><span class="t">Gancho</span><p>Algo muy barato a la vista: <b>parches desde 3 €</b>. Se acercan… y miran lo demás.</p></div>
+  <div class="c3"><span class="t">Tachado</span><p><s>25 €</s> <b>20 €</b><br>Se ve el ahorro.</p></div>
+  <div class="c3"><span class="t">Redondo</span><p><b>90 €</b> suena a calidad.<br><b>8,95 €</b>, a oferta.</p></div>
+</div></div>
+    </article>
+  </div>
+  <div class="closer" style="grid-template-columns:35mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/ref_malvon_menu.jpg" style="object-position:50% 30%" alt="Cartel del Menú XL de Empanadas Malvón a 8,85 euros"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>Empanadas Malvón</h4><p>Su <b>Menú XL</b>: 3 empanadas y un refresco por 8,85 €. Todo junto y con un precio grande: nadie tiene que sumar.</p><p class="src">Referencia: Empanadas Malvón</p></div>
+    <div class="bub"><p class="q">Aitana</p><p>Si lo tienen que calcular, <b>no lo compran</b>.</p></div>
+    <div class="fig"><img src="img/AIT_05.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">8</span></span></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="page inner" style="--c:var(--orange-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">07</span>
+    <div><p class="lbl">Parte 2 · Tips de venta</p><h2>Que no se vayan sin dejar rastro</h2></div>
+    <div class="key"><b>1</b><span>QR</span></div>
+  </div>
+  <p class="lead">No todos compran hoy. Pero si te siguen, <b>te compran mañana</b>.</p>
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>Un QR que se lleven</h3></div>
+      <p>En una tarjeta o en la bolsa: se lo llevan a casa.</p>
+      <div class="vis"><div class="poster" style="background:#f3f6f2"><div class="qrcard"><img class="qrbig" src="img/qr.png" alt=""><div class="qrt"><span class="logo">DISTRITO<br>CERO <em>★</em></span><p>Escanéame y verás los próximos drops</p><span class="ig">@distritocero</span></div></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Tarjeta con QR para llevarse</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Algo a cambio</h3></div>
+      <p>Un sorteo o un descuento: si ganan algo, te dan su dato.</p>
+      <div class="vis"><div class="poster"><div class="pst"><span class="logo">DISTRITO<br>CERO <em>★</em></span><p class="big">¡Síguenos y entra en el sorteo de unas zapatillas pintadas a mano!</p><img class="qr" src="img/qr.png" alt=""></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Algo a cambio de su dato</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Formas de pago a la vista</h3></div>
+      <p>Tarjeta, Bizum y efectivo, en un cartel junto a la caja.</p>
+      <div class="vis"><div class="poster"><div class="pst"><p class="small">Aquí puedes pagar con</p><div class="pays"><span>Tarjeta</span><span>Bizum</span><span>Efectivo</span></div></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Que nadie se vaya por no poder pagar</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Apunta quién te compra</h3></div>
+      <p>Nombre, Instagram y qué le gustó. Te sirve para la próxima.</p>
+      <div class="vis"><div class="sheet"><p class="sh-t">Clientes del mercadillo</p>
+<div class="sh-r sh-h"><span>Nombre</span><span>Instagram</span><span>¿Qué le gustó?</span></div>
+<div class="sh-r"><span>Lucía</span><span>@lu.draws</span><span>Gorra lila</span></div>
+<div class="sh-r"><span></span><span></span><span></span></div><div class="sh-r"><span></span><span></span><span></span></div>
+</div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Papel y boli también vale</span></div>
+    </article>
+  </div>
+  <div class="closer" style="grid-template-columns:35mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/ref_malvon_club.jpg" style="object-position:50% 30%" alt="Soporte A5 del Club Malvón con un código QR"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>El club Malvón</h4><p>Un soporte A5 en la vitrina: <b>«Gana premios por ser del club»</b> y un QR para apuntarte en un segundo.</p><p class="src">Referencia: Empanadas Malvón</p></div>
+    <div class="bub"><p class="q">Alberto</p><p>Una venta es hoy. <b>Un seguidor</b> son muchas ventas.</p></div>
+    <div class="fig"><img src="img/ALB_04.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">9</span></span></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="page inner" style="--c:var(--orange-deep)">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">08</span>
+    <div><p class="lbl">Parte 2 · Tips de venta</p><h2>Tips de venta</h2></div>
+    <div class="key"><b>0</b><span>móviles</span></div>
+  </div>
+  <p class="lead">Tu actitud también se ve <b>desde 3 metros</b>.</p>
+  <div class="grid2">
+    <article class="tip">
+      <div class="tip-h"><span class="n">01</span><h3>De pie y sin móvil</h3></div>
+      <p>Sentado y mirando el móvil parece que no quieres vender.</p>
+      <div class="vis"><div class="signs">
+        <div class="sgn no"><span class="mk">✕</span><svg viewBox="0 0 120 70" width="100%" height="72%" aria-hidden="true"><rect x="10" y="40" width="100" height="12" rx="3" fill="#cfcfd4"/><circle cx="60" cy="22" r="7" fill="#8a8a90"/><rect x="52" y="31" width="16" height="20" rx="7" fill="#8a8a90"/><rect x="66" y="26" width="8" height="12" rx="1.5" fill="#1c1c1f"/></svg><span class="cap">Sentado y con el móvil</span></div>
+        <div class="sgn yes"><span class="mk">✓</span><svg viewBox="0 0 120 70" width="100%" height="72%" aria-hidden="true"><rect x="10" y="44" width="70" height="12" rx="3" fill="#fff"/><circle cx="98" cy="16" r="7" fill="#1c1c1f"/><rect x="90" y="25" width="16" height="20" rx="7" fill="#1c1c1f"/><path d="M92 12 q6 4 12 0" stroke="#fff" stroke-width="2" fill="none"/></svg><span class="cap">De pie, a un lado y sonriendo</span></div>
+      </div></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">02</span><h3>Saluda y deja mirar</h3></div>
+      <p>Un hola y espacio. Nada de perseguir ni de soltar el discurso.</p>
+      <div class="vis"><div class="quote-card"><p>«¡Hola!»</p></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Un hola y dejas mirar</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">03</span><h3>Palabras que se sienten</h3></div>
+      <p>Suave, calentita, única: lo que se toca y se imagina, se compra.</p>
+      <div class="vis"><div class="quote-card"><p>«Es súper suave por dentro. ¿Quieres tocarla?»</p></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Despierta las ganas</span></div>
+    </article>
+    <article class="tip">
+      <div class="tip-h"><span class="n">04</span><h3>Cierra pensando en la próxima</h3></div>
+      <p>Das por hecho que vuelve: habla de la siguiente vez.</p>
+      <div class="vis"><div class="steps3">
+  <div class="s3"><span>1</span><p>Bolsa bonita</p></div>
+  <div class="s3"><span>2</span><p>Tarjeta con QR</p></div>
+  <div class="s3"><span>3</span><p>«Ya me contarás qué tal la próxima vez»</p></div>
+</div></div>
+    </article>
+  </div>
+  <div class="closer" style="grid-template-columns:54mm 1fr 40mm 30mm">
+    <div class="ph"><img src="img/ref_malvon_venta.jpg" style="object-position:50% 30%" alt="Guía de venta de experto de Empanadas Malvón con frases para el cliente"></div>
+    <div class="txt"><p class="lbl">Aprendemos de</p><h4>Empanadas Malvón</h4><p>Su <b>venta de experto</b>: primero te invitan a probar, despiertan las ganas y te llevan a lo más completo.</p><p class="src">Referencia: Empanadas Malvón</p></div>
+    <div class="bub"><p class="q">Aitana</p><p>Les dejo tocar y luego les enseño <b>el pack</b>. ¡Funciona!</p></div>
+    <div class="fig"><img src="img/AIT_04.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">10</span></span></div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="page inner" style="--c:#7b5fc7">
+  <div class="hdr"><b>Dinamización del Punto de Venta</b><span>Capítulo especial · Montaje de stands</span></div>
+  <div class="band">
+    <span class="num">✓</span>
+    <div><p class="lbl">Final</p><h2>Checklist del stand</h2></div>
+    <div class="key"><b>10</b><span>casillas</span></div>
+  </div>
+  <p class="lead">Antes de abrir, repasa las 10. Si marcas todas, <b>tu stand está listo</b>.</p>
+  <div class="cklist">
+    <div class="ckcol" style="--c:var(--sage-deep)"><p class="lbl">Parte 1 · Montaje</p><ul><li><span class="bx"></span><span class="nn">01</span>Se ve desde 3 metros qué vendo</li><li><span class="bx"></span><span class="nn">02</span>Mi nombre está en alto</li><li><span class="bx"></span><span class="nn">03</span>Mantel hasta el suelo</li><li><span class="bx"></span><span class="nn">04</span>Cajas y stock, debajo y ordenados</li><li><span class="bx"></span><span class="nn">05</span>Tres alturas: arriba, ojos y mano</li><li><span class="bx"></span><span class="nn">06</span>Productos agrupados por familias y color</li></ul></div>
+    <div class="ckcol" style="--c:var(--orange-deep)"><p class="lbl">Parte 2 · Venta</p><ul><li><span class="bx"></span><span class="nn">07</span>Todos los precios a la vista</li><li><span class="bx"></span><span class="nn">08</span>Un pack con la cuenta hecha</li><li><span class="bx"></span><span class="nn">09</span>QR y formas de pago visibles</li><li><span class="bx"></span><span class="nn">10</span>De pie, sin móvil y sonriendo</li></ul>
+      <div class="ckfinal"><b>Prueba final</b><p>Aléjate 3 metros, cuenta hasta 3… ¿se entiende qué vendes?</p></div></div>
+  </div>
+  <div class="closer solo" style="grid-template-columns:1fr 60mm 30mm">
+    <div class="txt"><p class="lbl">Tu turno</p><h4>Ahora, monta el tuyo</h4><p>Con tu producto, tus precios y tu marca. Papel y boli: dibuja tu stand visto de frente y marca dónde va cada cosa.</p></div>
+    <div class="bub"><p class="q">Alberto</p><p>Si marcas las 10, <b>tu stand ya vende</b> antes de que abras la boca.</p></div>
+    <div class="fig"><img src="img/ALB_03.png" alt=""></div>
+  </div>
+  <div class="pie"><img src="img/pie_av.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span><span class="r"><span>CC BY-NC-ND 4.0</span><span class="n">11</span></span></div>
+</section>
+
+</body>
+</html>
