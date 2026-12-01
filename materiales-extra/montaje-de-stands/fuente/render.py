@@ -1,13 +1,27 @@
-import asyncio, sys
+"""Genera montaje-de-stands.pdf: una imagen nítida (≈190 ppp) por página A4.
+Así el PDF pesa poco y se abre al instante en cualquier visor."""
+import asyncio, io, pathlib
 from playwright.async_api import async_playwright
+from PIL import Image
+
+AQUI = pathlib.Path(__file__).parent
+SALIDA = AQUI.parent / 'montaje-de-stands.pdf'
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        pg = await b.new_page(viewport={'width':900,'height':1200}, device_scale_factor=2)
-        await pg.goto(''+__import__('pathlib').Path(__file__).with_name('muestra.html').resolve().as_uri()+'')
+        pg = await b.new_page(viewport={'width': 900, 'height': 1200}, device_scale_factor=2.4)
+        await pg.goto((AQUI / 'muestra.html').resolve().as_uri())
         await pg.evaluate('document.fonts.ready')
-        print(await pg.evaluate('[document.fonts.check("700 20px \\"Bricolage Grotesque\\""), document.fonts.check("400 12px Inter")]'))
-        await pg.emulate_media(media='print')
-        await pg.pdf(path=str(__import__('pathlib').Path(__file__).parent.parent/'montaje-de-stands.pdf'), width='210mm', height='297mm', print_background=True, margin={'top':'0','bottom':'0','left':'0','right':'0'})
+        await pg.add_style_tag(content='html,body{background:#fff!important}.page{margin:0!important}')
+        paginas = []
+        for el in await pg.query_selector_all('.page'):
+            png = await el.screenshot(type='png')
+            paginas.append(Image.open(io.BytesIO(png)).convert('RGB'))
         await b.close()
+    w = 595.28; h = 841.89  # A4 en puntos
+    dpi = paginas[0].width / (w / 72)
+    paginas[0].save(SALIDA, 'PDF', resolution=dpi, save_all=True, append_images=paginas[1:], quality=86, optimize=True)
+    print(len(paginas), 'páginas ·', round(dpi), 'ppp ·', SALIDA.stat().st_size // 1024, 'KB')
+
 asyncio.run(main())
