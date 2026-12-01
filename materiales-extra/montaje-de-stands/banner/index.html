@@ -25,15 +25,15 @@
 
   /* Las hojas */
   .hojas { position: relative; display: block; height: 100%; cursor: pointer; }
-  .hoja { position: absolute; top: 50%; left: 50%; width: 13.2vw; aspect-ratio: 520 / 735;
+  .hoja { position: absolute; top: 50%; left: 50%; width: 15.4vw; aspect-ratio: 520 / 735;
     border-radius: .8vw; overflow: hidden; background: #fff;
     box-shadow: 0 1.6vw 2.6vw -1.2vw #17332366, 0 0 0 1px #ffffff40;
     transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s; will-change: transform; }
   .hoja img { width: 100%; height: 100%; display: block; object-fit: cover; }
   /* posiciones: izquierda, centro (delante), derecha */
   .p0 { transform: translate(-112%, -47%) rotate(-8deg) scale(.9); z-index: 1; }
-  .p1 { transform: translate(-50%, -52%) rotate(0deg); z-index: 3; }
-  .p2 { transform: translate(12%, -47%) rotate(8deg) scale(.9); z-index: 2; }
+  .p1 { transform: translate(-50%, -52%) rotate(0deg); z-index: 5; }
+  .p2 { transform: translate(12%, -47%) rotate(8deg) scale(.9); z-index: 1; }
   .hojas:hover .p0 { transform: translate(-128%, -50%) rotate(-12deg) scale(.92); }
   .hojas:hover .p1 { transform: translate(-50%, -58%) rotate(-1.5deg) scale(1.05); box-shadow: 0 2.4vw 3.4vw -1.2vw #17332380, 0 0 0 1px #ffffff60; }
   .hojas:hover .p2 { transform: translate(28%, -50%) rotate(12deg) scale(.92); }
@@ -75,17 +75,18 @@
   </details>
 </div>
 <script>
-  // Al pasar el ratón, las hojas se barajan: la de atrás pasa por delante, una y otra vez.
+  // Al pasar el ratón, la portada se queda delante y las dos hojas de detrás se cruzan una y otra vez.
   (function () {
     var cont = document.getElementById('hojas');
-    var hojas = Array.prototype.slice.call(cont.querySelectorAll('.hoja'));
-    var orden = ['p0', 'p1', 'p2'], timer = null;
+    var a = cont.querySelector('.hoja.p0'), b = cont.querySelector('.hoja.p2');
+    var timer = null;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    function baraja() {
-      orden = [orden[2], orden[0], orden[1]];
-      hojas.forEach(function (h, i) { h.className = 'hoja ' + orden[i]; });
+    function cruza() {
+      var ca = a.classList.contains('p0') ? 'p0' : 'p2';
+      a.classList.remove(ca); b.classList.remove(ca === 'p0' ? 'p2' : 'p0');
+      a.classList.add(ca === 'p0' ? 'p2' : 'p0'); b.classList.add(ca);
     }
-    cont.addEventListener('mouseenter', function () { baraja(); timer = setInterval(baraja, 1300); });
+    cont.addEventListener('mouseenter', function () { cruza(); timer = setInterval(cruza, 1400); });
     cont.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; });
   })();
 </script>
