@@ -3,6 +3,11 @@
      si actualizas el repositorio, el banner se actualiza solo. -->
 <style>
   @font-face { font-family: "DPV Bricolage"; src: url("https://albertosanchezedu.github.io/materiales-dpv/materiales-extra/montaje-de-stands/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+  .dpv-banner .dpv-hojas img { transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .45s; transform-origin: 50% 70%; }
+  .dpv-banner .dpv-hojas:hover img, .dpv-banner .dpv-hojas:focus-visible img { transform: translateY(-8px) rotate(-1.5deg) scale(1.04); filter: drop-shadow(0 14px 18px rgba(23,51,35,.35)); }
+  .dpv-banner .dpv-boton { transition: transform .2s; }
+  .dpv-banner .dpv-boton:hover { transform: translateY(-2px); }
+  @media (prefers-reduced-motion: reduce) { .dpv-banner .dpv-hojas img, .dpv-banner .dpv-boton { transition: none; } }
   @font-face { font-family: "DPV Inter"; src: url("https://albertosanchezedu.github.io/materiales-dpv/materiales-extra/montaje-de-stands/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 </style>
 <div class="dpv-banner"
@@ -16,11 +21,11 @@
       <p
         style="margin: 12px 0 26px; color: #eef5ec; font-size: 17px; line-height: 1.35; font-weight: 500;">
         Guía visual para montar tu stand y vender más</p>
-      <a style="display: inline-block; padding: 12px 28px; border-radius: 999px; background: #ffffff; color: #2f4a33; font-size: 16px; font-weight: bold; text-decoration: none;"
+      <a class="dpv-boton" style="display: inline-block; padding: 12px 28px; border-radius: 999px; background: #ffffff; color: #2f4a33; font-size: 16px; font-weight: bold; text-decoration: none;"
         href="https://albertosanchezedu.github.io/materiales-dpv/materiales-extra/montaje-de-stands/"
         target="_blank" rel="noopener">Ver la guía →</a>
     </div>
-    <a style="flex: 1 1 340px; display: block; padding: 16px 12px 6px;"
+    <a class="dpv-hojas" style="flex: 1 1 340px; display: block; padding: 16px 12px 6px; cursor: pointer;" title="Abrir la guía"
       href="https://albertosanchezedu.github.io/materiales-dpv/materiales-extra/montaje-de-stands/"
       target="_blank" rel="noopener"> <img class="img-fluid"
         style="display: block; width: 100%; height: auto; border: 0;"
