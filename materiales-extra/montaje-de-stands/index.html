@@ -7,41 +7,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cómo monto mi stand? · Dinamización del Punto de Venta</title>
 <meta property="og:title" content="¿Cómo monto mi stand?">
-<meta property="og:description" content="Capítulo especial de Dinamización del Punto de Venta: tips de montaje, tips de venta y checklist final.">
+<meta property="og:description" content="Guía visual de Dinamización del Punto de Venta: tips de montaje, tips de venta y checklist final.">
 <meta property="og:image" content="preview.png">
 <style>
   @font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; }
   @font-face { font-family: "Inter"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
-  :root { --text:#1c1c1f; --muted:#5d5d66; --line:#1c1c1f14; --sage:#4f7350; --orange:#e06a1c; --navy:#2f4fa3; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  body { font-family: Inter, system-ui, sans-serif; color: var(--text); background: #f6f5f1; -webkit-font-smoothing: antialiased; }
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background:
-    radial-gradient(60vw 60vw at 0% 0%, rgba(207,224,203,.7), transparent 70%),
-    radial-gradient(50vw 50vw at 100% 30%, rgba(227,216,250,.7), transparent 70%),
-    radial-gradient(60vw 45vw at 50% 105%, rgba(251,220,194,.65), transparent 70%); }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }
-  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-  .eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  h1 { margin: 6px 0 0; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: clamp(30px, 5vw, 52px); letter-spacing: -.035em; line-height: 1; }
-  h1 span { background: linear-gradient(100deg,#e06a1c,#c9473a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .12em; margin-right: -.12em; }
+  /* Todo cabe en la pantalla: sin scroll. Mismo fondo y letra que el banner. */
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font-family: Inter, system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
+    background: linear-gradient(180deg, #9DB59A 0%, #58795a 100%); }
+  .wrap { height: 100vh; height: 100dvh; max-width: 1240px; margin: 0 auto; padding: clamp(14px, 2.4vh, 26px) 20px;
+    display: flex; flex-direction: column; gap: clamp(12px, 2vh, 20px); }
+  .top { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+  .eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #eef5ec; opacity: .9; }
+  h1 { margin: 6px 0 0; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; font-size: clamp(28px, 4.4vw, 48px); letter-spacing: -.035em; line-height: 1; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 650; font-size: 15px; text-decoration: none;
-    background: #ffffffe6; color: var(--text); border: 1.5px solid #1c1c1f24; box-shadow: 0 8px 20px -14px #1c1c1f40; }
-  .btn--dark { background: var(--text); color: #fff; border-color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none;
+    background: #fff; color: #2f4a33; box-shadow: 0 10px 22px -14px #0006; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--ghost { background: #ffffff24; color: #fff; box-shadow: inset 0 0 0 1.5px #ffffff80; }
   .btn svg { width: 18px; height: 18px; }
-  .visor { position: relative; border-radius: 22px; overflow: hidden; background: #fff; height: 82vh; min-height: 520px;
-    box-shadow: inset 0 0 0 1px var(--line), 0 24px 60px -30px #1c1c1f59; }
+  .visor { flex: 1; min-height: 0; position: relative; border-radius: 22px; overflow: hidden; background: #fff;
+    box-shadow: 0 0 0 1px #ffffff40, 0 30px 60px -30px #17332399; }
   .visor iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .movil { display: none; text-align: center; padding: 18px; }
-  .movil img { max-width: 100%; height: auto; }
-  .pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; padding: 8px 18px 8px 8px; border-radius: 999px;
-    background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; color: var(--muted); }
-  .pie img { width: 34px; height: 34px; border-radius: 50%; }
-  .pie b { color: var(--text); font-family: "Bricolage Grotesque", Inter, sans-serif; }
-  .pie a { color: var(--navy); }
-  .pie .r { margin-left: auto; }
-  @media (max-width: 720px) { .visor { display: none; } .movil { display: block; } }
+  .movil { display: none; flex: 1; min-height: 0; align-items: center; justify-content: center; }
+  .movil img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  /* Créditos: «?» abajo a la derecha, igual que en el banner */
+  .info { position: fixed; right: 18px; bottom: 18px; z-index: 10; }
+  .info .q { width: 40px; height: 40px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center;
+    background: #fff; color: #1c1c1f; font: 700 16px Inter, sans-serif; cursor: pointer; box-shadow: 0 8px 20px -10px #0007;
+    transition: background .2s ease, color .2s ease, transform .2s ease; }
+  .info .q:hover { transform: scale(1.06); }
+  .info.abierta .q { background: #1c1c1f; color: #fff; }
+  .info .caja { position: absolute; right: 52px; bottom: 0; width: 300px; max-width: calc(100vw - 90px);
+    padding: 16px 18px 14px; border-radius: 20px; background: #fff; color: #1c1c1f; text-align: center; font-size: 13px; line-height: 1.35;
+    box-shadow: 0 18px 40px -18px #0007;
+    opacity: 0; visibility: hidden; transform: translateX(8px) scale(.92); transform-origin: right bottom;
+    transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s linear .28s; }
+  .info.abierta .caja { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .info .t { margin: 0 0 4px; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -.02em; color: #2f4a33; }
+  .info p { margin: 0 0 8px; }
+  .info .lic { font-size: 10px; color: #5d5d66; margin: 0; }
+  .info a { color: #2f4fa3; font-weight: 650; }
+  @media (max-width: 720px) { .visor { display: none; } .movil { display: flex; } }
+  @media (prefers-reduced-motion: reduce) { .btn, .info .caja, .info .q { transition: none; } }
 </style>
 </head>
 <body>
@@ -49,19 +60,38 @@
   <header class="top">
     <div>
       <p class="eyebrow">Dinamización del Punto de Venta · Guía visual</p>
-      <h1>¿Cómo monto <span>mi stand?</span></h1>
+      <h1>¿Cómo monto mi stand?</h1>
     </div>
     <div class="btns">
-      <a class="btn btn--dark" href="montaje-de-stands.pdf" target="_blank" rel="noopener">Abrir a pantalla completa
+      <a class="btn" href="montaje-de-stands.pdf" target="_blank" rel="noopener">Abrir a pantalla completa
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></a>
-      <a class="btn" href="montaje-de-stands.pdf" download="Montaje_de_stands_DPV.pdf">Descargar PDF
+      <a class="btn btn--ghost" href="montaje-de-stands.pdf" download="Montaje_de_stands_DPV.pdf">Descargar PDF
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
     </div>
   </header>
   <div class="visor"><iframe src="montaje-de-stands.pdf#view=FitH" title="¿Cómo monto mi stand? · documento"></iframe></div>
-  <div class="movil"><a href="montaje-de-stands.pdf" target="_blank" rel="noopener"><img src="preview.png" alt="Páginas del capítulo ¿Cómo monto mi stand?"></a></div>
-  <footer class="pie"><img src="avatar.png" alt=""><b>Alberto Sánchez Cabanillas</b><span>Docente de Comercio y Marketing</span>
-    <span class="r"><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> · ✦ Imágenes generadas con IA</span></footer>
+  <div class="movil"><a href="montaje-de-stands.pdf" target="_blank" rel="noopener"><img src="preview.png" alt="Páginas de la guía ¿Cómo monto mi stand?"></a></div>
 </div>
+<div class="info" id="info">
+  <button class="q" type="button" aria-label="Información" aria-expanded="false" aria-controls="caja">?</button>
+  <div class="caja" id="caja" role="dialog" aria-label="Créditos">
+    <p class="t">¿Cómo monto mi stand?</p>
+    <p style="color:#5d5d66">✦ Dinamización del Punto de Venta</p>
+    <p>Creado por <a href="https://albertoideando.com/" target="_blank" rel="noopener">Alberto Sánchez Cabanillas</a><br>Docente de Comercio y Marketing</p>
+    <p class="lic">Imágenes de personajes generadas con IA.<br>Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: úsalo citando al autor, sin fines comerciales y sin modificarlo.</p>
+  </div>
+</div>
+<script>
+  (function () {
+    var info = document.getElementById('info'), boton = info.querySelector('.q');
+    function pon(abierta) { info.classList.toggle('abierta', abierta); boton.setAttribute('aria-expanded', abierta); }
+    boton.addEventListener('click', function (e) { e.stopPropagation(); pon(!info.classList.contains('abierta')); });
+    info.querySelector('.caja').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function () { pon(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pon(false); });
+    // Un clic dentro del PDF se lleva el foco al visor: también cierra.
+    window.addEventListener('blur', function () { setTimeout(function () { if (!document.hasFocus()) pon(false); }, 0); });
+  })();
+</script>
 </body>
 </html>
