@@ -26,7 +26,7 @@ def closer(ph, ph_alt, ph_pos, cols, marca, texto, ref, quien, frase, fig, shift
     <div class="ph"><img src="img/{ph}" style="object-position:{ph_pos}" alt="{ph_alt}"></div>
     <div class="txt"><p class="lbl">Aprendemos de</p><h4>{marca}</h4><p>{texto}</p><p class="src">Referencia: {ref}</p></div>
     <div class="bub"><p class="q">{quien}</p><p>{frase}</p></div>
-    <div class="fig"{shift}><img src="img/{fig}" alt=""></div>
+    <div class="fig"{shift}><img src="img/{fig}" alt=""{' class="wide"' if fig in WIDE else ''}></div>
   </div>'''
 
 def page(n, color, inner):
@@ -43,10 +43,11 @@ def block(n, color, num, parte, titulo, key_b, key_s, lead, tips, clo):
     inner = band(num, parte, titulo, key_b, key_s) + f'\n  <p class="lead">{lead}</p>\n  <div class="grid2">\n' + '\n'.join(tips) + '\n  </div>\n' + clo
     return page(n, color, inner)
 
+WIDE = {'c_ALB_06.png', 'c_AIT_04.png'}
 SAGE = 'var(--sage-deep)'; ORANGE = 'var(--orange-deep)'; LILAC = '#7b5fc7'
 P1 = 'Parte 1 · Tips de montaje'; P2 = 'Parte 2 · Tips de venta'
-C_V = '35mm 1fr 40mm 32mm'   # foto vertical
-C_H = '54mm 1fr 40mm 32mm'   # foto horizontal
+C_V = '35mm minmax(0,1fr) 40mm 32mm'   # foto vertical
+C_H = '46mm minmax(0,1fr) 40mm 32mm'   # foto horizontal
 
 # ---------- visuales hechos con código ----------
 alturas = '''<div class="vis"><div class="diag"><svg viewBox="0 0 300 150" width="100%" height="100%" aria-hidden="true">
@@ -236,6 +237,7 @@ css = '''
 .ckfinal p{font-size:9pt;margin-top:1mm}
 .closer.solo{padding-left:6mm;margin-top:8mm}
 .closer h4{white-space:nowrap}
+.closer .fig img.wide{height:45mm;top:5mm}
 .closer .bub{position:relative;z-index:3}
 .closer .fig{z-index:1}
 .qrcard{display:grid;grid-template-columns:17mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
