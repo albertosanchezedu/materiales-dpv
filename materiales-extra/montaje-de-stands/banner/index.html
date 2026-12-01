@@ -58,6 +58,20 @@
   .info .lic { font-size: max(.85vw, 9px); color: #5d5d66; margin: 0; }
   .info a { color: #2f4fa3; font-weight: 650; }
   @media (prefers-reduced-motion: reduce) { .hoja, .btn { transition: none; } }
+
+  /* Móvil: el iframe es más alto que ancho/2 → texto arriba y hojas abajo */
+  @media (max-aspect-ratio: 2/1) {
+    .bloque { border-radius: 18px; grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; }
+    .txt { padding: 22px 22px 0; }
+    h1 { font-size: clamp(26px, 8.6vw, 38px); }
+    .sub { font-size: clamp(13px, 3.8vw, 16px); margin: 8px 0 14px; }
+    .btn { font-size: 14px; padding: 9px 20px; }
+    .hoja { width: 31vw; border-radius: 8px; }
+    .p0 { transform: translate(-118%, -47%) rotate(-8deg) scale(.9); }
+    .p2 { transform: translate(18%, -47%) rotate(8deg) scale(.9); }
+    .info { right: 12px; bottom: 12px; }
+    .info .caja { right: 36px; width: calc(100vw - 70px); max-width: 300px; }
+  }
 </style>
 </head>
 <body>
