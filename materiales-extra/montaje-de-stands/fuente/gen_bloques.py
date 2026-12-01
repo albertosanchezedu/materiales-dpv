@@ -45,8 +45,8 @@ def block(n, color, num, parte, titulo, key_b, key_s, lead, tips, clo):
 
 SAGE = 'var(--sage-deep)'; ORANGE = 'var(--orange-deep)'; LILAC = '#7b5fc7'
 P1 = 'Parte 1 · Tips de montaje'; P2 = 'Parte 2 · Tips de venta'
-C_V = '35mm 1fr 40mm 30mm'   # foto vertical
-C_H = '54mm 1fr 40mm 30mm'   # foto horizontal
+C_V = '35mm 1fr 40mm 32mm'   # foto vertical
+C_H = '54mm 1fr 40mm 32mm'   # foto horizontal
 
 # ---------- visuales hechos con código ----------
 alturas = '''<div class="vis"><div class="diag"><svg viewBox="0 0 300 150" width="100%" height="100%" aria-hidden="true">
@@ -129,42 +129,42 @@ pages.append(block(5, SAGE, '03', P1, 'Verticalidad', '3', 'alturas', 'Lo plano 
     tip('02', 'Escalones con lo que tengas', 'Cajas, bandejas o libros debajo del mantel crean niveles.', foto('f46.jpg', 'Puesto con bandejas de madera a distintas alturas', 'Bandejas y cajas = escalones', '50% 40%')),
     tip('03', 'La pirámide', 'Lo alto en el centro y bajando hacia los lados. Tu pieza estrella, arriba.', foto('f_piramide.jpg', 'Cajas de madera en pirámide con una zapatilla arriba', 'Lo mejor, en lo más alto', '50% 35%')),
     tip('04', 'Usa el aire', 'Sube el producto hacia arriba: más a la vista sin ocupar mesa.', foto('f_aire.jpg', 'Láminas enmarcadas colocadas unas sobre otras hacia arriba detrás de la mesa', 'Láminas hacia arriba', '50% 25%')),
-], closer('f80.jpg', 'Mesas escalonadas llenas de producto navideño en una tienda', '50% 50%', C_H, 'Flying Tiger', 'Mesas a <b>distintas alturas</b>: el producto sube como una escalera.', 'Flying Tiger', 'Alberto', 'Si todo está a la misma altura, el ojo <b>no se para</b> en nada.', 'ALB_03.png', ' style="left:-10mm"')))
+], closer('f80.jpg', 'Mesas escalonadas llenas de producto navideño en una tienda', '50% 50%', C_H, 'Flying Tiger', 'Mesas a <b>distintas alturas</b>: el producto sube como una escalera.', 'Flying Tiger', 'Alberto', 'Si todo está a la misma altura, el ojo <b>no se para</b> en nada.', 'c_ALB_03.png')))
 
 pages.append(block(6, SAGE, '04', P1, 'Orden en bloques', '1', 'stand,<br>1 marca', 'Como en diseño gráfico: <b>una base</b> que lo une todo y <b>bloques</b> encima. Así todo parece de la misma marca.', [
     tip('01', 'Una base que lo une', 'Escalones iguales: en uno las tazas, en otro las latas. Distinto producto, misma marca.', foto('f_base.jpg', 'Dos escaleras blancas de exposición, una con tazas y bolsas y otra con latas de té', 'Mismo escalón, distinto producto', '50% 40%')),
     tip('02', 'Secciones claras', 'Cada familia en su zona. Que el cliente encuentre sin preguntar.', secciones),
     tip('03', 'Agrupa por color', 'Un degradado de color guía la mirada de un lado a otro.', foto('f_color.jpg', 'Mesa con mantel verde, vasos verdes y cestas de mimbre a juego', 'Verde con verde, mimbre con mimbre', '50% 40%')),
     tip('04', 'Deja respirar', 'Menos producto, mejor colocado. El resto, en tu trastienda.', respira),
-], closer('ref_malvon_vitrina2.jpg', 'Vitrina de Empanadas Malvón con las empanadas en filas y sus carteles', '50% 50%', C_H, 'Empanadas Malvón', 'Su vitrina tiene <b>siempre el mismo orden</b>: cada sabor en su sitio. El cliente lo encuentra a la primera.', 'Empanadas Malvón', 'Aitana', 'Sudaderas con sudaderas, gorras con gorras. Y todo <b>verde, lila y naranja</b>.', 'AIT_01.png')))
+], closer('ref_malvon_vitrina2.jpg', 'Vitrina de Empanadas Malvón con las empanadas en filas y sus carteles', '50% 50%', C_H, 'Empanadas Malvón', 'Su vitrina tiene <b>siempre el mismo orden</b>: cada sabor en su sitio. El cliente lo encuentra a la primera.', 'Empanadas Malvón', 'Aitana', 'Sudaderas con sudaderas, gorras con gorras. Y todo <b>verde, lila y naranja</b>.', 'c_AIT_01.png')))
 
 pages.append(block(7, SAGE, '05', P1, 'Ambiente', 'Luz', 'cálida', 'La luz y la decoración hacen que tu stand <b>apetezca</b>. Sin tapar nunca el producto.', [
     tip('01', 'Trae tu propia luz', 'La luz de la nave es gris. Unos flexos o una guirnalda cálida lo cambian todo.', foto('f_luz.jpg', 'Puesto de collares con flexos propios iluminando cada pieza', 'Focos propios sobre cada pieza', '50% 40%')),
     tip('02', 'Luz a la estrella', 'Un flexo o un foco pequeño sobre lo que más quieres vender.', foto('f23b.jpg', 'Flexos que iluminan joyas sobre una mesa', 'Flexo al producto', '50% 30%')),
     tip('03', 'Decora sin tapar', 'Plantas, ramas o cartulinas que acompañan. El producto manda.', foto('f_planta.jpg', 'Planta de eucalipto junto a las cajas del stand de Distrito Cero', 'Una planta al lado, no delante', '50% 50%')),
     tip('04', 'Monta una escena', 'Enseña cómo se usa: una mesa de Navidad, no un almacén.', foto('f52.jpg', 'Mesa con mantel de cuadros, vajilla navideña y cesta', 'Una escena, no un almacén', '50% 42%')),
-], closer('f63w.jpg', 'Caseta de madera con adornos colgando y luz cálida', '40% 50%', C_H, 'Mercados navideños', '<b>Luz cálida</b> y adornos colgando: la caseta brilla como un farol.', 'mercados navideños', 'Alberto', 'Con la luz de la nave todo parece gris. Con la tuya, <b>parece un regalo</b>.', 'ALB_06.png', ' style="left:-10mm"')))
+], closer('f63w.jpg', 'Caseta de madera con adornos colgando y luz cálida', '40% 50%', C_H, 'Mercados navideños', '<b>Luz cálida</b> y adornos colgando: la caseta brilla como un farol.', 'mercados navideños', 'Alberto', 'Con la luz de la nave todo parece gris. Con la tuya, <b>parece un regalo</b>.', 'c_ALB_06.png')))
 
 pages.append(block(8, ORANGE, '06', P2, 'Precios que venden', '100 %', 'a la vista', 'Si tienen que preguntar el precio, <b>muchos se van</b>. Y los que se quedan, regatean.', [
     tip('01', 'Siempre a la vista', 'Un precio por producto o un cartel por grupo. Junto a lo que vendes.', foto('f82.jpg', 'Productos con etiquetas de precio grandes y claras', 'Un precio por producto', '50% 50%')),
     tip('02', 'Packs con la cuenta hecha', 'Junta productos que van bien y ponles un precio redondo.', pack),
     tip('03', 'Ofertas que se entienden', '«4 por 15 €» se entiende andando. «–17 %», no.', foto('f76z3.jpg', 'Cartel rojo de 4 por 15 euros sobre un expositor', 'Oferta en un vistazo', '50% 50%')),
     tip('04', 'Juega con el precio', 'Tres trucos de psicología que usan las tiendas.', psico),
-], closer('ref_malvon_menu.jpg', 'Cartel del Menú XL de Empanadas Malvón a 8,85 euros', '50% 30%', C_V, 'Empanadas Malvón', 'Su <b>Menú XL</b>: 3 empanadas y un refresco por 8,85 €. Todo junto y con un precio grande: nadie tiene que sumar.', 'Empanadas Malvón', 'Aitana', 'Si lo tienen que calcular, <b>no lo compran</b>.', 'AIT_05.png')))
+], closer('ref_malvon_menu.jpg', 'Cartel del Menú XL de Empanadas Malvón a 8,85 euros', '50% 30%', C_V, 'Empanadas Malvón', 'Su <b>Menú XL</b>: 3 empanadas y un refresco por 8,85 €. Todo junto y con un precio grande: nadie tiene que sumar.', 'Empanadas Malvón', 'Aitana', 'Si lo tienen que calcular, <b>no lo compran</b>.', 'c_AIT_05.png')))
 
 pages.append(block(9, ORANGE, '07', P2, 'Que no se vayan sin dejar rastro', '1', 'QR', 'No todos compran hoy. Pero si te siguen, <b>te compran mañana</b>.', [
     tip('01', 'Un QR que se lleven', 'En una tarjeta o en la bolsa: se lo llevan a casa.', tarjeta_qr),
     tip('02', 'Algo a cambio', 'Un sorteo o un descuento: si ganan algo, te dan su dato.', sorteo),
     tip('03', 'Formas de pago a la vista', 'Tarjeta, Bizum y efectivo, en un cartel junto a la caja.', pagos),
     tip('04', 'Apunta quién te compra', 'Nombre, Instagram y qué le gustó. Te sirve para la próxima.', hoja),
-], closer('ref_malvon_club.jpg', 'Soporte A5 del Club Malvón con un código QR', '50% 30%', C_V, 'El club Malvón', 'Un soporte A5 en la vitrina: <b>«Gana premios por ser del club»</b> y un QR para apuntarte en un segundo.', 'Empanadas Malvón', 'Alberto', 'Una venta es hoy. <b>Un seguidor</b> son muchas ventas.', 'ALB_04.png')))
+], closer('ref_malvon_club.jpg', 'Soporte A5 del Club Malvón con un código QR', '50% 30%', C_V, 'El club Malvón', 'Un soporte A5 en la vitrina: <b>«Gana premios por ser del club»</b> y un QR para apuntarte en un segundo.', 'Empanadas Malvón', 'Alberto', 'Una venta es hoy. <b>Un seguidor</b> son muchas ventas.', 'c_ALB_04.png')))
 
 pages.append(block(10, ORANGE, '08', P2, 'Tips de venta', '0', 'móviles', 'Tu actitud también se ve <b>desde 3 metros</b>.', [
     tip('01', 'De pie y sin móvil', 'Sentado y mirando el móvil parece que no quieres vender.', actitud),
     tip('02', 'Saluda y deja mirar', 'Un hola y espacio. Nada de perseguir ni de soltar el discurso.', frase('¡Hola! ¿Qué tal? Mira con calma, sin prisa.', 'Un hola y dejas mirar')),
     tip('03', 'Palabras que se sienten', 'Suave, calentita, única: lo que se toca y se imagina, se compra.', frase('Es súper suave por dentro. ¿Quieres tocarla?', 'Despierta las ganas')),
     tip('04', 'Cierra pensando en la próxima', 'Das por hecho que vuelve: habla de la siguiente vez.', cierre),
-], closer('ref_malvon_venta.jpg', 'Guía de venta de experto de Empanadas Malvón con frases para el cliente', '50% 30%', C_H, 'Empanadas Malvón', 'Su <b>venta de experto</b>: primero te invitan a probar, despiertan las ganas y te llevan a lo más completo.', 'Empanadas Malvón', 'Aitana', 'Les dejo tocar y luego les enseño <b>el pack</b>. ¡Funciona!', 'AIT_04.png')))
+], closer('ref_malvon_venta.jpg', 'Guía de venta de experto de Empanadas Malvón con frases para el cliente', '50% 30%', C_H, 'Empanadas Malvón', 'Su <b>venta de experto</b>: primero te invitan a probar, despiertan las ganas y te llevan a lo más completo.', 'Empanadas Malvón', 'Aitana', 'Les dejo tocar y luego les enseño <b>el pack</b>. ¡Funciona!', 'c_AIT_04.png')))
 
 # ---------- checklist ----------
 mont = ['Se ve desde 3 metros qué vendo', 'Mi nombre está en alto', 'Mantel hasta el suelo', 'Cajas y stock, debajo y ordenados', 'Tres alturas: arriba, ojos y mano', 'Productos agrupados por familias y color']
@@ -178,10 +178,10 @@ check_inner = band('✓', 'Final', 'Checklist del stand', '10', 'casillas') + f'
     <div class="ckcol" style="--c:var(--orange-deep)"><p class="lbl">Parte 2 · Venta</p><ul>{lista(vent,7)}</ul>
       <div class="ckfinal"><b>Prueba final</b><p>Aléjate 3 metros, cuenta hasta 3… ¿se entiende qué vendes?</p></div></div>
   </div>
-  <div class="closer solo" style="grid-template-columns:1fr 60mm 30mm">
+  <div class="closer solo" style="grid-template-columns:1fr 60mm 32mm">
     <div class="txt"><p class="lbl">Tu turno</p><h4>Ahora, monta el tuyo</h4><p>Con tu producto, tus precios y tu marca. Papel y boli: dibuja tu stand visto de frente y marca dónde va cada cosa.</p></div>
     <div class="bub"><p class="q">Alberto</p><p>Si marcas las 10, <b>tu stand ya vende</b> antes de que abras la boca.</p></div>
-    <div class="fig"><img src="img/ALB_03.png" alt=""></div>
+    <div class="fig"><img src="img/c_ALB_03.png" alt=""></div>
   </div>'''
 pages.append(page(11, LILAC, check_inner))
 
