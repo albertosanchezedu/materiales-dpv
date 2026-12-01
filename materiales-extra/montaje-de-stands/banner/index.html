@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cómo monto mi stand? · banner</title>
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url(../fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Inter"; src: url(../fonts/inter.woff2) format("woff2"); font-weight: 100 900; }
+  /* Todo se mide en vw (ancho del iframe). Proporción del bloque: 100 × 34 */
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .bloque { position: absolute; inset: 0; border-radius: 2.2vw; overflow: hidden; color: #fff;
+    background: linear-gradient(180deg, #9DB59A 0%, #58795a 100%);
+    display: grid; grid-template-columns: 1fr 42%; align-items: center; }
+  .txt { padding: 0 0 0 4.6vw; }
+  h1 { margin: 0; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800;
+    font-size: 4.6vw; line-height: 1; letter-spacing: -.035em; }
+  .sub { margin: 1.3vw 0 2.6vw; font-size: 1.85vw; line-height: 1.35; font-weight: 500; color: #eef5ec; }
+  .btn { display: inline-flex; align-items: center; gap: .6vw; padding: 1.25vw 2.9vw; border-radius: 999px;
+    background: #fff; color: #2f4a33; font-weight: 700; font-size: 1.7vw; text-decoration: none;
+    box-shadow: 0 1vw 2vw -1.2vw #0006; transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+  .btn:hover { transform: translateY(-2px); }
+
+  /* Las hojas */
+  .hojas { position: relative; display: block; height: 100%; cursor: pointer; }
+  .hoja { position: absolute; top: 50%; left: 50%; width: 13.2vw; aspect-ratio: 520 / 735;
+    border-radius: .8vw; overflow: hidden; background: #fff;
+    box-shadow: 0 1.6vw 2.6vw -1.2vw #17332366, 0 0 0 1px #ffffff40;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .7s; will-change: transform; }
+  .hoja img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  /* posiciones: izquierda, centro (delante), derecha */
+  .p0 { transform: translate(-112%, -47%) rotate(-8deg) scale(.9); z-index: 1; }
+  .p1 { transform: translate(-50%, -52%) rotate(0deg); z-index: 3; }
+  .p2 { transform: translate(12%, -47%) rotate(8deg) scale(.9); z-index: 2; }
+  .hojas:hover .p0 { transform: translate(-128%, -50%) rotate(-12deg) scale(.92); }
+  .hojas:hover .p1 { transform: translate(-50%, -58%) rotate(-1.5deg) scale(1.05); box-shadow: 0 2.4vw 3.4vw -1.2vw #17332380, 0 0 0 1px #ffffff60; }
+  .hojas:hover .p2 { transform: translate(28%, -50%) rotate(12deg) scale(.92); }
+
+  /* Créditos */
+  .info { position: absolute; right: 1.6vw; bottom: 1.6vw; z-index: 10; }
+  .info summary { list-style: none; width: 3.4vw; height: 3.4vw; min-width: 26px; min-height: 26px; border-radius: 50%;
+    display: grid; place-items: center; background: #fff; color: #1c1c1f; font-weight: 700; font-size: max(1.5vw, 12px); cursor: pointer; }
+  .info summary::-webkit-details-marker { display: none; }
+  .info .caja { position: absolute; right: calc(max(3.4vw, 26px) + 1vw); bottom: 0; width: 30vw; min-width: 220px; box-sizing: border-box;
+    padding: 1.4vw 1.6vw; border-radius: 1.8vw; background: #fff; color: #1c1c1f; text-align: center; font-size: max(1.2vw, 11px); line-height: 1.35; }
+  .info .t { margin: 0 0 .3vw; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700; font-size: max(1.7vw, 14px); color: #2f4a33; }
+  .info p { margin: 0 0 .6vw; }
+  .info .lic { font-size: max(.85vw, 9px); color: #5d5d66; margin: 0; }
+  .info a { color: #2f4fa3; font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .hoja, .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="bloque">
+  <div class="txt">
+    <h1>¿Cómo monto<br>mi stand?</h1>
+    <p class="sub">Guía visual para montar tu stand y vender más</p>
+    <a class="btn" href="../" target="_blank" rel="noopener">Ver la guía →</a>
+  </div>
+  <a class="hojas" id="hojas" href="../" target="_blank" rel="noopener" aria-label="Abrir la guía">
+    <span class="hoja p0"><img src="hoja2.jpg" alt=""></span>
+    <span class="hoja p1"><img src="hoja1.jpg" alt=""></span>
+    <span class="hoja p2"><img src="hoja3.jpg" alt=""></span>
+  </a>
+  <details class="info">
+    <summary aria-label="Información">?</summary>
+    <div class="caja">
+      <p class="t">¿Cómo monto mi stand?</p>
+      <p style="color:#5d5d66">✦ Dinamización del Punto de Venta</p>
+      <p>Creado por <a href="https://albertoideando.com/" target="_blank" rel="noopener">Alberto Sánchez Cabanillas</a><br>Docente de Comercio y Marketing</p>
+      <p class="lic">Imágenes de personajes generadas con IA.<br>Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: úsalo citando al autor, sin fines comerciales y sin modificarlo.</p>
+    </div>
+  </details>
+</div>
+<script>
+  // Al pasar el ratón, las hojas se barajan: la de atrás pasa por delante, una y otra vez.
+  (function () {
+    var cont = document.getElementById('hojas');
+    var hojas = Array.prototype.slice.call(cont.querySelectorAll('.hoja'));
+    var orden = ['p0', 'p1', 'p2'], timer = null;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function baraja() {
+      orden = [orden[2], orden[0], orden[1]];
+      hojas.forEach(function (h, i) { h.className = 'hoja ' + orden[i]; });
+    }
+    cont.addEventListener('mouseenter', function () { baraja(); timer = setInterval(baraja, 1300); });
+    cont.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; });
+  })();
+</script>
+</body>
+</html>

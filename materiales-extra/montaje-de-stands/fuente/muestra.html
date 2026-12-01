@@ -118,6 +118,9 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 
 
 
+
+
+
 /* ---- componentes bloques 03–08 ---- */
 .math{position:absolute;inset:0;background:#fdf6ef;display:flex;flex-direction:column;justify-content:center;gap:2.2mm;padding:3mm 3.5mm}
 .mrow{display:grid;grid-template-columns:auto auto auto auto auto auto 1fr;align-items:center;gap:1.6mm;background:#fff;border-radius:2.4mm;padding:2mm 2.6mm;box-shadow:inset 0 0 0 1px var(--line)}
@@ -137,7 +140,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 .c3 s{color:#9a9aa2;font-weight:700}
 .poster{position:absolute;inset:0;background:#efeee9;display:grid;place-items:center;padding:3mm 3mm 9mm}
 .pst{background:var(--dc-sage);border-radius:3mm;padding:3mm 4mm;display:grid;gap:2mm;justify-items:start;box-shadow:0 6px 14px -8px #0005;max-width:92%;position:relative}
-.pst .logo{font-family:var(--fd);font-weight:800;font-size:10pt;color:#fff;line-height:.9}
+.pst .logo{font-family:var(--fd);font-weight:800;font-size:10pt;color:#fff;line-height:1;white-space:nowrap}
 .pst .logo em{font-style:normal;color:var(--dc-orange)}
 .pst .big{font-family:var(--fd);font-weight:700;font-size:11pt;line-height:1.15;color:#1c1c1f;max-width:46mm}
 .pst .small{font-size:8pt;font-weight:700;color:#1c1c1fcc;text-transform:uppercase;letter-spacing:.08em}
@@ -170,9 +173,9 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 .closer h4{white-space:nowrap}
 .closer .bub{position:relative;z-index:3}
 .closer .fig{z-index:1}
-.qrcard{display:grid;grid-template-columns:24mm 1fr;gap:3mm;align-items:center;background:#fff;border-radius:3mm;padding:3mm;box-shadow:0 8px 18px -10px #0005;width:78mm}
-.qrbig{width:24mm;height:24mm;border-radius:2mm;box-shadow:0 0 0 1mm #9DB59A}
-.qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:.9;color:#4f7350}
+.qrcard{display:grid;grid-template-columns:17mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
+.qrbig{width:17mm;height:17mm;border-radius:1.5mm;box-shadow:0 0 0 1.6mm #fff,0 0 0 2.2mm #9DB59A}
+.qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:1;color:#4f7350;white-space:nowrap}
 .qrt .logo em{font-style:normal;color:var(--dc-orange)}
 .qrt p{font-size:8pt;font-weight:600;margin:1.6mm 0 1mm;line-height:1.3}
 .qrt .ig{font-size:7.4pt;font-weight:700;color:#7b5fc7}
@@ -514,7 +517,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">04</span><h3>Usa el aire</h3></div>
       <p>Sube el producto hacia arriba: más a la vista sin ocupar mesa.</p>
-      <div class="vis"><img src="img/f_aire.jpg" style="object-position:50% 30%" alt="Láminas enmarcadas colocadas unas sobre otras hacia arriba detrás de la mesa"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Láminas hacia arriba</span></div>
+      <div class="vis"><img src="img/f_aire.jpg" style="object-position:50% 25%" alt="Láminas enmarcadas colocadas unas sobre otras hacia arriba detrás de la mesa"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Láminas hacia arriba</span></div>
     </article>
   </div>
   <div class="closer" style="grid-template-columns:54mm 1fr 40mm 30mm">
@@ -607,7 +610,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">04</span><h3>Monta una escena</h3></div>
       <p>Enseña cómo se usa: una mesa de Navidad, no un almacén.</p>
-      <div class="vis"><img src="img/f52.jpg" style="object-position:50% 35%" alt="Mesa con mantel de cuadros, vajilla navideña y cesta"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Una escena, no un almacén</span></div>
+      <div class="vis"><img src="img/f52.jpg" style="object-position:50% 42%" alt="Mesa con mantel de cuadros, vajilla navideña y cesta"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Una escena, no un almacén</span></div>
     </article>
   </div>
   <div class="closer" style="grid-template-columns:54mm 1fr 40mm 30mm">
@@ -646,7 +649,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">03</span><h3>Ofertas que se entienden</h3></div>
       <p>«4 por 15 €» se entiende andando. «–17 %», no.</p>
-      <div class="vis"><img src="img/f76z2.jpg" style="object-position:50% 50%" alt="Cartel rojo de 4 por 15 euros sobre un expositor"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Oferta en un vistazo</span></div>
+      <div class="vis"><img src="img/f76z3.jpg" style="object-position:50% 50%" alt="Cartel rojo de 4 por 15 euros sobre un expositor"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Oferta en un vistazo</span></div>
     </article>
     <article class="tip">
       <div class="tip-h"><span class="n">04</span><h3>Juega con el precio</h3></div>
@@ -680,12 +683,12 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">01</span><h3>Un QR que se lleven</h3></div>
       <p>En una tarjeta o en la bolsa: se lo llevan a casa.</p>
-      <div class="vis"><div class="poster" style="background:#f3f6f2"><div class="qrcard"><img class="qrbig" src="img/qr.png" alt=""><div class="qrt"><span class="logo">DISTRITO<br>CERO <em>★</em></span><p>Escanéame y verás los próximos drops</p><span class="ig">@distritocero</span></div></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Tarjeta con QR para llevarse</span></div>
+      <div class="vis"><div class="poster" style="background:#f3f6f2"><div class="qrcard"><img class="qrbig" src="img/qr.png" alt=""><div class="qrt"><span class="logo">DISTRITO CERO <em>★</em></span><p>Escanéame y verás<br>los próximos drops</p><span class="ig">@distritocero</span></div></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Tarjeta con QR para llevarse</span></div>
     </article>
     <article class="tip">
       <div class="tip-h"><span class="n">02</span><h3>Algo a cambio</h3></div>
       <p>Un sorteo o un descuento: si ganan algo, te dan su dato.</p>
-      <div class="vis"><div class="poster"><div class="pst"><span class="logo">DISTRITO<br>CERO <em>★</em></span><p class="big">¡Síguenos y entra en el sorteo de unas zapatillas pintadas a mano!</p><img class="qr" src="img/qr.png" alt=""></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Algo a cambio de su dato</span></div>
+      <div class="vis"><div class="poster"><div class="pst"><span class="logo">DISTRITO CERO <em>★</em></span><p class="big">¡Síguenos y entra en el sorteo de unas zapatillas pintadas a mano!</p><img class="qr" src="img/qr.png" alt=""></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Algo a cambio de su dato</span></div>
     </article>
     <article class="tip">
       <div class="tip-h"><span class="n">03</span><h3>Formas de pago a la vista</h3></div>
@@ -732,7 +735,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">02</span><h3>Saluda y deja mirar</h3></div>
       <p>Un hola y espacio. Nada de perseguir ni de soltar el discurso.</p>
-      <div class="vis"><div class="quote-card"><p>«¡Hola!»</p></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Un hola y dejas mirar</span></div>
+      <div class="vis"><div class="quote-card"><p>«¡Hola! ¿Qué tal? Mira con calma, sin prisa.»</p></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Un hola y dejas mirar</span></div>
     </article>
     <article class="tip">
       <div class="tip-h"><span class="n">03</span><h3>Palabras que se sienten</h3></div>

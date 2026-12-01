@@ -97,7 +97,7 @@ psico = '''<div class="vis"><div class="chips3">
 def cartel(cuerpo, cap):
     return f'''<div class="vis"><div class="poster">{cuerpo}</div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>{cap}</span></div>'''
 
-sorteo = cartel('<div class="pst"><span class="logo">DISTRITO<br>CERO <em>★</em></span><p class="big">¡Síguenos y entra en el sorteo de unas zapatillas pintadas a mano!</p><img class="qr" src="img/qr.png" alt=""></div>', 'Algo a cambio de su dato')
+sorteo = cartel('<div class="pst"><span class="logo">DISTRITO CERO <em>★</em></span><p class="big">¡Síguenos y entra en el sorteo de unas zapatillas pintadas a mano!</p><img class="qr" src="img/qr.png" alt=""></div>', 'Algo a cambio de su dato')
 pagos = cartel('<div class="pst"><p class="small">Aquí puedes pagar con</p><div class="pays"><span>Tarjeta</span><span>Bizum</span><span>Efectivo</span></div></div>', 'Que nadie se vaya por no poder pagar')
 hoja = '''<div class="vis"><div class="sheet"><p class="sh-t">Clientes del mercadillo</p>
 <div class="sh-r sh-h"><span>Nombre</span><span>Instagram</span><span>¿Qué le gustó?</span></div>
@@ -121,14 +121,14 @@ cierre = '''<div class="vis"><div class="steps3">
   <div class="s3"><span>3</span><p>«Ya me contarás qué tal la próxima vez»</p></div>
 </div></div>'''
 
-tarjeta_qr = '''<div class="vis"><div class="poster" style="background:#f3f6f2"><div class="qrcard"><img class="qrbig" src="img/qr.png" alt=""><div class="qrt"><span class="logo">DISTRITO<br>CERO <em>★</em></span><p>Escanéame y verás los próximos drops</p><span class="ig">@distritocero</span></div></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Tarjeta con QR para llevarse</span></div>'''
+tarjeta_qr = '''<div class="vis"><div class="poster" style="background:#f3f6f2"><div class="qrcard"><img class="qrbig" src="img/qr.png" alt=""><div class="qrt"><span class="logo">DISTRITO CERO <em>★</em></span><p>Escanéame y verás<br>los próximos drops</p><span class="ig">@distritocero</span></div></div></div><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Tarjeta con QR para llevarse</span></div>'''
 
 pages = []
 pages.append(block(5, SAGE, '03', P1, 'Verticalidad', '3', 'alturas', 'Lo plano no se ve. <b>Arriba</b> atrae, <b>a los ojos</b> se vende y <b>a mano</b> se coge.', [
     tip('01', 'Tres alturas, tres trabajos', 'Cada altura tiene su misión. No pongas todo al mismo nivel.', alturas),
     tip('02', 'Escalones con lo que tengas', 'Cajas, bandejas o libros debajo del mantel crean niveles.', foto('f46.jpg', 'Puesto con bandejas de madera a distintas alturas', 'Bandejas y cajas = escalones', '50% 40%')),
     tip('03', 'La pirámide', 'Lo alto en el centro y bajando hacia los lados. Tu pieza estrella, arriba.', foto('f_piramide.jpg', 'Cajas de madera en pirámide con una zapatilla arriba', 'Lo mejor, en lo más alto', '50% 35%')),
-    tip('04', 'Usa el aire', 'Sube el producto hacia arriba: más a la vista sin ocupar mesa.', foto('f_aire.jpg', 'Láminas enmarcadas colocadas unas sobre otras hacia arriba detrás de la mesa', 'Láminas hacia arriba', '50% 30%')),
+    tip('04', 'Usa el aire', 'Sube el producto hacia arriba: más a la vista sin ocupar mesa.', foto('f_aire.jpg', 'Láminas enmarcadas colocadas unas sobre otras hacia arriba detrás de la mesa', 'Láminas hacia arriba', '50% 25%')),
 ], closer('f80.jpg', 'Mesas escalonadas llenas de producto navideño en una tienda', '50% 50%', C_H, 'Flying Tiger', 'Mesas a <b>distintas alturas</b>: el producto sube como una escalera.', 'Flying Tiger', 'Alberto', 'Si todo está a la misma altura, el ojo <b>no se para</b> en nada.', 'ALB_03.png', ' style="left:-10mm"')))
 
 pages.append(block(6, SAGE, '04', P1, 'Orden en bloques', '1', 'stand,<br>1 marca', 'Como en diseño gráfico: <b>una base</b> que lo une todo y <b>bloques</b> encima. Así todo parece de la misma marca.', [
@@ -142,13 +142,13 @@ pages.append(block(7, SAGE, '05', P1, 'Ambiente', 'Luz', 'cálida', 'La luz y la
     tip('01', 'Trae tu propia luz', 'La luz de la nave es gris. Unos flexos o una guirnalda cálida lo cambian todo.', foto('f_luz.jpg', 'Puesto de collares con flexos propios iluminando cada pieza', 'Focos propios sobre cada pieza', '50% 40%')),
     tip('02', 'Luz a la estrella', 'Un flexo o un foco pequeño sobre lo que más quieres vender.', foto('f23b.jpg', 'Flexos que iluminan joyas sobre una mesa', 'Flexo al producto', '50% 30%')),
     tip('03', 'Decora sin tapar', 'Plantas, ramas o cartulinas que acompañan. El producto manda.', foto('f_planta.jpg', 'Planta de eucalipto junto a las cajas del stand de Distrito Cero', 'Una planta al lado, no delante', '50% 50%')),
-    tip('04', 'Monta una escena', 'Enseña cómo se usa: una mesa de Navidad, no un almacén.', foto('f52.jpg', 'Mesa con mantel de cuadros, vajilla navideña y cesta', 'Una escena, no un almacén', '50% 35%')),
+    tip('04', 'Monta una escena', 'Enseña cómo se usa: una mesa de Navidad, no un almacén.', foto('f52.jpg', 'Mesa con mantel de cuadros, vajilla navideña y cesta', 'Una escena, no un almacén', '50% 42%')),
 ], closer('f63w.jpg', 'Caseta de madera con adornos colgando y luz cálida', '40% 50%', C_H, 'Mercados navideños', '<b>Luz cálida</b> y adornos colgando: la caseta brilla como un farol.', 'mercados navideños', 'Alberto', 'Con la luz de la nave todo parece gris. Con la tuya, <b>parece un regalo</b>.', 'ALB_06.png', ' style="left:-10mm"')))
 
 pages.append(block(8, ORANGE, '06', P2, 'Precios que venden', '100 %', 'a la vista', 'Si tienen que preguntar el precio, <b>muchos se van</b>. Y los que se quedan, regatean.', [
     tip('01', 'Siempre a la vista', 'Un precio por producto o un cartel por grupo. Junto a lo que vendes.', foto('f82.jpg', 'Productos con etiquetas de precio grandes y claras', 'Un precio por producto', '50% 50%')),
     tip('02', 'Packs con la cuenta hecha', 'Junta productos que van bien y ponles un precio redondo.', pack),
-    tip('03', 'Ofertas que se entienden', '«4 por 15 €» se entiende andando. «–17 %», no.', foto('f76z2.jpg', 'Cartel rojo de 4 por 15 euros sobre un expositor', 'Oferta en un vistazo', '50% 50%')),
+    tip('03', 'Ofertas que se entienden', '«4 por 15 €» se entiende andando. «–17 %», no.', foto('f76z3.jpg', 'Cartel rojo de 4 por 15 euros sobre un expositor', 'Oferta en un vistazo', '50% 50%')),
     tip('04', 'Juega con el precio', 'Tres trucos de psicología que usan las tiendas.', psico),
 ], closer('ref_malvon_menu.jpg', 'Cartel del Menú XL de Empanadas Malvón a 8,85 euros', '50% 30%', C_V, 'Empanadas Malvón', 'Su <b>Menú XL</b>: 3 empanadas y un refresco por 8,85 €. Todo junto y con un precio grande: nadie tiene que sumar.', 'Empanadas Malvón', 'Aitana', 'Si lo tienen que calcular, <b>no lo compran</b>.', 'AIT_05.png')))
 
@@ -161,7 +161,7 @@ pages.append(block(9, ORANGE, '07', P2, 'Que no se vayan sin dejar rastro', '1',
 
 pages.append(block(10, ORANGE, '08', P2, 'Tips de venta', '0', 'móviles', 'Tu actitud también se ve <b>desde 3 metros</b>.', [
     tip('01', 'De pie y sin móvil', 'Sentado y mirando el móvil parece que no quieres vender.', actitud),
-    tip('02', 'Saluda y deja mirar', 'Un hola y espacio. Nada de perseguir ni de soltar el discurso.', frase('¡Hola!', 'Un hola y dejas mirar')),
+    tip('02', 'Saluda y deja mirar', 'Un hola y espacio. Nada de perseguir ni de soltar el discurso.', frase('¡Hola! ¿Qué tal? Mira con calma, sin prisa.', 'Un hola y dejas mirar')),
     tip('03', 'Palabras que se sienten', 'Suave, calentita, única: lo que se toca y se imagina, se compra.', frase('Es súper suave por dentro. ¿Quieres tocarla?', 'Despierta las ganas')),
     tip('04', 'Cierra pensando en la próxima', 'Das por hecho que vuelve: habla de la siguiente vez.', cierre),
 ], closer('ref_malvon_venta.jpg', 'Guía de venta de experto de Empanadas Malvón con frases para el cliente', '50% 30%', C_H, 'Empanadas Malvón', 'Su <b>venta de experto</b>: primero te invitan a probar, despiertan las ganas y te llevan a lo más completo.', 'Empanadas Malvón', 'Aitana', 'Les dejo tocar y luego les enseño <b>el pack</b>. ¡Funciona!', 'AIT_04.png')))
@@ -205,7 +205,7 @@ css = '''
 .c3 s{color:#9a9aa2;font-weight:700}
 .poster{position:absolute;inset:0;background:#efeee9;display:grid;place-items:center;padding:3mm 3mm 9mm}
 .pst{background:var(--dc-sage);border-radius:3mm;padding:3mm 4mm;display:grid;gap:2mm;justify-items:start;box-shadow:0 6px 14px -8px #0005;max-width:92%;position:relative}
-.pst .logo{font-family:var(--fd);font-weight:800;font-size:10pt;color:#fff;line-height:.9}
+.pst .logo{font-family:var(--fd);font-weight:800;font-size:10pt;color:#fff;line-height:1;white-space:nowrap}
 .pst .logo em{font-style:normal;color:var(--dc-orange)}
 .pst .big{font-family:var(--fd);font-weight:700;font-size:11pt;line-height:1.15;color:#1c1c1f;max-width:46mm}
 .pst .small{font-size:8pt;font-weight:700;color:#1c1c1fcc;text-transform:uppercase;letter-spacing:.08em}
@@ -238,9 +238,9 @@ css = '''
 .closer h4{white-space:nowrap}
 .closer .bub{position:relative;z-index:3}
 .closer .fig{z-index:1}
-.qrcard{display:grid;grid-template-columns:24mm 1fr;gap:3mm;align-items:center;background:#fff;border-radius:3mm;padding:3mm;box-shadow:0 8px 18px -10px #0005;width:78mm}
-.qrbig{width:24mm;height:24mm;border-radius:2mm;box-shadow:0 0 0 1mm #9DB59A}
-.qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:.9;color:#4f7350}
+.qrcard{display:grid;grid-template-columns:17mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
+.qrbig{width:17mm;height:17mm;border-radius:1.5mm;box-shadow:0 0 0 1.6mm #fff,0 0 0 2.2mm #9DB59A}
+.qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:1;color:#4f7350;white-space:nowrap}
 .qrt .logo em{font-style:normal;color:var(--dc-orange)}
 .qrt p{font-size:8pt;font-weight:600;margin:1.6mm 0 1mm;line-height:1.3}
 .qrt .ig{font-size:7.4pt;font-weight:700;color:#7b5fc7}

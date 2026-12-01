@@ -6,7 +6,7 @@ Materiales extra del módulo, uno por carpeta dentro de `materiales-extra/`.
 
 - **Visor:** https://albertosanchezedu.github.io/materiales-dpv/materiales-extra/montaje-de-stands/
 - **PDF:** `materiales-extra/montaje-de-stands/montaje-de-stands.pdf`
-- **Banner para Moodle:** `materiales-extra/montaje-de-stands/banner-moodle.html` (pegar en el editor HTML).
+- **Banner para Moodle:** `materiales-extra/montaje-de-stands/banner-moodle.html` (pegar en el editor HTML). Inserta con un iframe la página `banner/`, que tiene la animación de las hojas.
   Carga el PDF y la vista previa desde aquí: si se actualizan, el banner se actualiza solo.
 
 ### Cómo modificarlo
