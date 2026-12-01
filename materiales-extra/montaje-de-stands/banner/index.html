@@ -60,14 +60,14 @@
   @media (prefers-reduced-motion: reduce) { .hoja, .btn { transition: none; } }
 
   /* Móvil: el iframe es más alto que ancho/2 → las hojas arriba (lo visual siempre arriba) y el texto debajo */
-  @media (max-aspect-ratio: 2/1) {
+  @media (max-aspect-ratio: 2/1) and (max-width: 640px) {
     .bloque { border-radius: 18px; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; }
     .hojas { order: -1; }
     .txt { padding: 6px 24px 24px; }
     h1 { font-size: clamp(26px, 8.6vw, 38px); }
     .sub { font-size: clamp(13px, 3.8vw, 16px); margin: 8px 0 14px; }
     .btn { font-size: 14px; padding: 9px 20px; }
-    .hoja { width: 31vw; border-radius: 8px; }
+    .hoja { width: min(31vw, 26vh, 170px); border-radius: 8px; }
     .p0 { transform: translate(-118%, -47%) rotate(-8deg) scale(.9); }
     .p2 { transform: translate(18%, -47%) rotate(8deg) scale(.9); }
     .info { right: 12px; bottom: 12px; }
@@ -75,7 +75,7 @@
   }
 
   /* Móvil: el «?» se coloca a la derecha del botón principal, a su misma altura (lo sitúa el script) */
-  @media (max-aspect-ratio: 2/1) {
+  @media (max-aspect-ratio: 2/1) and (max-width: 640px) {
     .info { right: 22px; bottom: auto; }
     .info .q { width: 40px; height: 40px; font-size: 16px; }
     .info .caja { right: 0; bottom: 50px; width: calc(100vw - 44px); max-width: 300px; transform-origin: right bottom; }
@@ -134,7 +134,7 @@
     document.addEventListener('click', function () { pon(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pon(false); });
     // En móvil, el «?» va a la altura del botón principal
-    var principal = document.querySelector('.btn'), movil = window.matchMedia('(max-aspect-ratio: 2/1)');
+    var principal = document.querySelector('.btn'), movil = window.matchMedia('(max-aspect-ratio: 2/1) and (max-width: 640px)');
     function coloca() {
       if (movil.matches) {
         var r = principal.getBoundingClientRect(), top = r.top + r.height / 2 - 20;
