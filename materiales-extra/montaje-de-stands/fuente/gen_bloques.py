@@ -90,7 +90,7 @@ pack = '''<div class="vis"><div class="math">
 </div></div>'''
 
 psico = '''<div class="vis"><div class="chips3">
-  <div class="c3"><span class="t">Gancho</span><p>Algo muy barato a la vista: <b>parches desde 3 €</b>. Se acercan… y miran lo demás.</p></div>
+  <div class="c3"><span class="t">Gancho</span><p>Algo barato a la vista: <b>parches desde 3 €</b>. Se acercan y miran el resto.</p></div>
   <div class="c3"><span class="t">Tachado</span><p><s>25 €</s> <b>20 €</b><br>Se ve el ahorro.</p></div>
   <div class="c3"><span class="t">Redondo</span><p><b>90 €</b> suena a calidad.<br><b>8,95 €</b>, a oferta.</p></div>
 </div></div>'''
@@ -142,7 +142,7 @@ pages.append(block(6, SAGE, '04', P1, 'Orden en bloques', '1', 'stand,<br>1 marc
 pages.append(block(7, SAGE, '05', P1, 'Ambiente', 'Luz', 'cálida', 'La luz y la decoración hacen que tu stand <b>apetezca</b>. Sin tapar nunca el producto.', [
     tip('01', 'Trae tu propia luz', 'La luz de la nave es gris. Unos flexos o una guirnalda cálida lo cambian todo.', foto('f_luz.jpg', 'Puesto de collares con flexos propios iluminando cada pieza', 'Focos propios sobre cada pieza', '50% 40%')),
     tip('02', 'Luz a la estrella', 'Un flexo o un foco pequeño sobre lo que más quieres vender.', foto('f23b.jpg', 'Flexos que iluminan joyas sobre una mesa', 'Flexo al producto', '50% 30%')),
-    tip('03', 'Decora sin tapar', 'Plantas, ramas o cartulinas que acompañan. El producto manda.', foto('f_planta.jpg', 'Planta de eucalipto junto a las cajas del stand de Distrito Cero', 'Una planta al lado, no delante', '50% 50%')),
+    tip('03', 'Decora sin tapar', 'Plantas, ramas o cartulinas que acompañan. El producto manda.', foto('f_planta_c.jpg', 'Planta de eucalipto junto a las cajas del stand de Distrito Cero', 'Una planta al lado, no delante', '50% 50%')),
     tip('04', 'Monta una escena', 'Enseña cómo se usa: una mesa de Navidad, no un almacén.', foto('f52.jpg', 'Mesa con mantel de cuadros, vajilla navideña y cesta', 'Una escena, no un almacén', '50% 42%')),
 ], closer('f63w.jpg', 'Caseta de madera con adornos colgando y luz cálida', '40% 50%', C_H, 'Mercados navideños', '<b>Luz cálida</b> y adornos colgando: la caseta brilla como un farol.', 'mercados navideños', 'Alberto', 'Con la luz de la nave todo parece gris. Con la tuya, <b>parece un regalo</b>.', 'c_ALB_06.png')))
 
@@ -158,7 +158,7 @@ pages.append(block(9, ORANGE, '07', P2, 'Que no se vayan sin dejar rastro', '1',
     tip('02', 'Algo a cambio', 'Un sorteo o un descuento: si ganan algo, te dan su dato.', sorteo),
     tip('03', 'Formas de pago a la vista', 'Tarjeta, Bizum y efectivo, en un cartel junto a la caja.', pagos),
     tip('04', 'Apunta quién te compra', 'Nombre, Instagram y qué le gustó. Te sirve para la próxima.', hoja),
-], closer('ref_malvon_club.jpg', 'Soporte A5 del Club Malvón con un código QR', '50% 30%', C_V, 'El club Malvón', 'Un soporte A5 en la vitrina: <b>«Gana premios por ser del club»</b> y un QR para apuntarte en un segundo.', 'Empanadas Malvón', 'Alberto', 'Una venta es hoy. <b>Un seguidor</b> son muchas ventas.', 'c_ALB_04.png')))
+], closer('ref_malvon_club2.jpg', 'Soporte A5 del Club Malvón con un código QR', '50% 50%', C_V, 'El club Malvón', 'Un soporte A5 en la vitrina: <b>«Gana premios por ser del club»</b> y un QR para apuntarte en un segundo.', 'Empanadas Malvón', 'Alberto', 'Una venta es hoy. <b>Un seguidor</b> son muchas ventas.', 'c_ALB_04.png')))
 
 pages.append(block(10, ORANGE, '08', P2, 'Tips de venta', '0', 'móviles', 'Tu actitud también se ve <b>desde 3 metros</b>.', [
     tip('01', 'De pie y sin móvil', 'Sentado y mirando el móvil parece que no quieres vender.', actitud),
@@ -198,10 +198,10 @@ css = '''
 .mrow.hi .it{grid-column:1/6;color:var(--text);font-weight:700;font-size:9pt}
 .mrow strong{justify-self:end;font-family:var(--fd);font-weight:800;font-size:17pt;color:var(--orange-deep);letter-spacing:-.02em}
 .msave{font-size:7.6pt;font-weight:700;color:var(--orange-deep);text-align:center}
-.chips3{position:absolute;inset:0;background:#fdf6ef;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;padding:3mm}
-.c3{background:#fff;border-radius:2.6mm;padding:2.6mm;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.6mm}
+.chips3{position:absolute;inset:0;background:#fdf6ef;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:2mm;padding:2.6mm}
+.c3{background:#fff;border-radius:2.6mm;padding:2.4mm 2.2mm;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.6mm}
 .c3 .t{align-self:flex-start;font-size:6.8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange-deep);border-radius:99px;padding:.8mm 2.2mm}
-.c3 p{font-size:8pt;line-height:1.35;color:var(--text-2)}
+.c3 p{font-size:7.6pt;line-height:1.32;color:var(--text-2)}
 .c3 b{font-family:var(--fd);font-weight:800;color:var(--text)}
 .c3 s{color:#9a9aa2;font-weight:700}
 .poster{position:absolute;inset:0;background:#efeee9;display:grid;place-items:center;padding:3mm 3mm 9mm}
@@ -240,8 +240,8 @@ css = '''
 .closer .fig img.wide{height:45mm;top:5mm}
 .closer .bub{position:relative;z-index:3}
 .closer .fig{z-index:1}
-.qrcard{display:grid;grid-template-columns:17mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
-.qrbig{width:17mm;height:17mm;border-radius:1.5mm;box-shadow:0 0 0 1.6mm #fff,0 0 0 2.2mm #9DB59A}
+.qrcard{display:grid;grid-template-columns:20mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
+.qrbig{box-sizing:border-box;width:20mm;height:20mm;padding:2.6mm;background:#fff;border:.7mm solid #9DB59A;border-radius:2.6mm}
 .qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:1;color:#4f7350;white-space:nowrap}
 .qrt .logo em{font-style:normal;color:var(--dc-orange)}
 .qrt p{font-size:8pt;font-weight:600;margin:1.6mm 0 1mm;line-height:1.3}

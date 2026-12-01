@@ -82,7 +82,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 .bub p{font-size:9pt;line-height:1.38;font-weight:520}
 .bub p b{color:#e06a1c;font-weight:700}
 .fig{position:relative;flex:1;min-height:30mm}
-.fig img{position:absolute;bottom:0;left:50%;height:112%;transform:translateX(-50%);filter:drop-shadow(0 2mm 3mm #2e23633d);
+.fig img{position:absolute;bottom:0;left:50%;height:112%;transform:translateX(-50%);
   -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 98%);mask-image:linear-gradient(to bottom,#000 78%,transparent 98%)}
 
 
@@ -111,7 +111,8 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 .closer .bub .q{font-size:6.4pt}
 .closer .bub::after{bottom:auto;top:50%;left:auto;right:-1.5mm;margin:-1.6mm 0 0 0;border-radius:0 1mm 0 0}
 .closer .fig{position:relative;height:100%;align-self:stretch}
-.closer .fig img{position:absolute;left:50%;top:3.5mm;height:50mm;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 2mm 3mm #2e23633d);-webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent 78%);mask-image:linear-gradient(to bottom,#000 66%,transparent 78%)}
+.closer .fig img{position:absolute;left:50%;top:3.5mm;height:50mm;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,#000 66%,transparent 78%);mask-image:linear-gradient(to bottom,#000 66%,transparent 78%)}
+
 
 
 
@@ -135,10 +136,10 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 .mrow.hi .it{grid-column:1/6;color:var(--text);font-weight:700;font-size:9pt}
 .mrow strong{justify-self:end;font-family:var(--fd);font-weight:800;font-size:17pt;color:var(--orange-deep);letter-spacing:-.02em}
 .msave{font-size:7.6pt;font-weight:700;color:var(--orange-deep);text-align:center}
-.chips3{position:absolute;inset:0;background:#fdf6ef;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;padding:3mm}
-.c3{background:#fff;border-radius:2.6mm;padding:2.6mm;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.6mm}
+.chips3{position:absolute;inset:0;background:#fdf6ef;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:2mm;padding:2.6mm}
+.c3{background:#fff;border-radius:2.6mm;padding:2.4mm 2.2mm;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:1.6mm}
 .c3 .t{align-self:flex-start;font-size:6.8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange-deep);border-radius:99px;padding:.8mm 2.2mm}
-.c3 p{font-size:8pt;line-height:1.35;color:var(--text-2)}
+.c3 p{font-size:7.6pt;line-height:1.32;color:var(--text-2)}
 .c3 b{font-family:var(--fd);font-weight:800;color:var(--text)}
 .c3 s{color:#9a9aa2;font-weight:700}
 .poster{position:absolute;inset:0;background:#efeee9;display:grid;place-items:center;padding:3mm 3mm 9mm}
@@ -177,8 +178,8 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
 .closer .fig img.wide{height:45mm;top:5mm}
 .closer .bub{position:relative;z-index:3}
 .closer .fig{z-index:1}
-.qrcard{display:grid;grid-template-columns:17mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
-.qrbig{width:17mm;height:17mm;border-radius:1.5mm;box-shadow:0 0 0 1.6mm #fff,0 0 0 2.2mm #9DB59A}
+.qrcard{display:grid;grid-template-columns:20mm 1fr;gap:4mm;align-items:center;background:#fff;border-radius:3mm;padding:4mm 5mm;box-shadow:0 8px 18px -10px #0005;width:72mm}
+.qrbig{box-sizing:border-box;width:20mm;height:20mm;padding:2.6mm;background:#fff;border:.7mm solid #9DB59A;border-radius:2.6mm}
 .qrt .logo{font-family:var(--fd);font-weight:800;font-size:10pt;line-height:1;color:#4f7350;white-space:nowrap}
 .qrt .logo em{font-style:normal;color:var(--dc-orange)}
 .qrt p{font-size:8pt;font-weight:600;margin:1.6mm 0 1mm;line-height:1.3}
@@ -312,7 +313,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     </div>
     <aside class="who h r">
       <div class="bub"><p class="q">Aitana</p><p>Tengo <b>tres segundos</b> para que alguien se pare. ¿Me ayudáis?</p></div>
-      <div class="fig"><img src="img/c_AIT_04.png" alt=""></div>
+      <div class="fig"><img src="img/AIT_04.png" alt=""></div>
     </aside>
   </div>
 
@@ -361,8 +362,8 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">01</span><h3>Un ancla que se vea de lejos</h3></div>
       <p>Una pieza alta o un bloque de color que pare al que pasa.</p>
-      <div class="vis"><img src="img/f19b.jpg" style="object-position:50% 30%" alt="Dos carteles enrollables altos detrás de la mesa de un puesto de tés">
-        <span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Carteles altos: se ven desde el pasillo</span>
+      <div class="vis"><img src="img/f_ancla.jpg" style="object-position:50% 20%" alt="Puesto con un gran cartel iluminado en lo alto, visible desde el pasillo">
+        <span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Cartel alto: se ve desde el pasillo</span>
       </div>
     </article>
     <article class="tip">
@@ -429,7 +430,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     </article>
     <article class="tip">
       <div class="tip-h"><span class="n">03</span><h3>Debajo, tu trastienda</h3></div>
-      <p>Stock, bolsas y cambio, ordenados y a mano. El cliente no los ve.</p>
+      <p>Debajo y detrás de la mesa, en cajas: el producto extra para <b>reponer</b>, bolsas y cambio. El cliente no lo ve.</p>
       <div class="vis"><div class="diag">
         <svg viewBox="0 -26 300 186" width="100%" height="100%" aria-hidden="true">
           <rect x="-50" y="-30" width="400" height="200" fill="#f3f6f2"/>
@@ -440,7 +441,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
           <rect x="106" y="110" width="40" height="32" rx="4" fill="#D9C2EC" stroke="#b39bd1"/>
           <rect x="152" y="104" width="44" height="38" rx="4" fill="#d8c3a5" stroke="#b79b77"/>
           <rect x="202" y="118" width="30" height="24" rx="4" fill="#F07E2B" opacity=".85"/>
-          <text x="77" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#5b4630" font-family="Inter">Stock</text>
+          <text x="77" y="124" font-size="10" font-weight="700" text-anchor="middle" fill="#5b4630" font-family="Inter">Reponer</text>
           <text x="126" y="130" font-size="10" font-weight="700" text-anchor="middle" fill="#5d4a7a" font-family="Inter">Bolsas</text>
           <text x="174" y="127" font-size="10" font-weight="700" text-anchor="middle" fill="#5b4630" font-family="Inter">Cajas</text>
           <text x="217" y="134" font-size="9" font-weight="700" text-anchor="middle" fill="#fff" font-family="Inter">€</text>
@@ -609,7 +610,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     <article class="tip">
       <div class="tip-h"><span class="n">03</span><h3>Decora sin tapar</h3></div>
       <p>Plantas, ramas o cartulinas que acompañan. El producto manda.</p>
-      <div class="vis"><img src="img/f_planta.jpg" style="object-position:50% 50%" alt="Planta de eucalipto junto a las cajas del stand de Distrito Cero"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Una planta al lado, no delante</span></div>
+      <div class="vis"><img src="img/f_planta_c.jpg" style="object-position:50% 50%" alt="Planta de eucalipto junto a las cajas del stand de Distrito Cero"><span class="pin" style="left:2.5mm;bottom:2.5mm"><i></i>Una planta al lado, no delante</span></div>
     </article>
     <article class="tip">
       <div class="tip-h"><span class="n">04</span><h3>Monta una escena</h3></div>
@@ -659,7 +660,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
       <div class="tip-h"><span class="n">04</span><h3>Juega con el precio</h3></div>
       <p>Tres trucos de psicología que usan las tiendas.</p>
       <div class="vis"><div class="chips3">
-  <div class="c3"><span class="t">Gancho</span><p>Algo muy barato a la vista: <b>parches desde 3 €</b>. Se acercan… y miran lo demás.</p></div>
+  <div class="c3"><span class="t">Gancho</span><p>Algo barato a la vista: <b>parches desde 3 €</b>. Se acercan y miran el resto.</p></div>
   <div class="c3"><span class="t">Tachado</span><p><s>25 €</s> <b>20 €</b><br>Se ve el ahorro.</p></div>
   <div class="c3"><span class="t">Redondo</span><p><b>90 €</b> suena a calidad.<br><b>8,95 €</b>, a oferta.</p></div>
 </div></div>
@@ -710,7 +711,7 @@ body{font-family:var(--fb);color:var(--text);-webkit-font-smoothing:antialiased}
     </article>
   </div>
   <div class="closer" style="grid-template-columns:35mm minmax(0,1fr) 40mm 32mm">
-    <div class="ph"><img src="img/ref_malvon_club.jpg" style="object-position:50% 30%" alt="Soporte A5 del Club Malvón con un código QR"></div>
+    <div class="ph"><img src="img/ref_malvon_club2.jpg" style="object-position:50% 50%" alt="Soporte A5 del Club Malvón con un código QR"></div>
     <div class="txt"><p class="lbl">Aprendemos de</p><h4>El club Malvón</h4><p>Un soporte A5 en la vitrina: <b>«Gana premios por ser del club»</b> y un QR para apuntarte en un segundo.</p><p class="src">Referencia: Empanadas Malvón</p></div>
     <div class="bub"><p class="q">Alberto</p><p>Una venta es hoy. <b>Un seguidor</b> son muchas ventas.</p></div>
     <div class="fig"><img src="img/c_ALB_04.png" alt=""></div>
