@@ -80,6 +80,11 @@
     .info .q { width: 40px; height: 40px; font-size: 16px; }
     .info .caja { right: 0; bottom: 50px; width: calc(100vw - 44px); max-width: 300px; transform-origin: right bottom; }
     .info.abajo .caja { bottom: auto; top: 50px; transform-origin: right top; }
+    /* La caja se adapta al móvil: letra legible y, si no cabe, se desplaza por dentro */
+    .info .caja { font-size: 13px; padding: 14px 16px 12px; border-radius: 16px; max-height: var(--cabe, 300px); overflow-y: auto; }
+    .info .t { font-size: 17px; margin-bottom: 4px; }
+    .info p { margin-bottom: 8px; }
+    .info .lic { font-size: 10.5px; }
   }
 </style>
 </head>
@@ -134,8 +139,10 @@
       if (movil.matches) {
         var r = principal.getBoundingClientRect(), top = r.top + r.height / 2 - 20;
         info.style.top = top + 'px';
-        // si no cabe encima, la caja se abre hacia abajo
-        info.classList.toggle('abajo', top < info.querySelector('.caja').offsetHeight + 60);
+        // la caja se abre hacia donde haya más sitio y nunca se sale del banner
+        var arriba = top - 10, abajo = innerHeight - top - 60, haciaAbajo = abajo > arriba;
+        info.classList.toggle('abajo', haciaAbajo);
+        info.style.setProperty('--cabe', Math.max(120, haciaAbajo ? abajo : arriba) + 'px');
       } else { info.style.top = ''; info.classList.remove('abajo'); }
     }
     coloca(); window.addEventListener('resize', coloca); window.addEventListener('load', coloca);
