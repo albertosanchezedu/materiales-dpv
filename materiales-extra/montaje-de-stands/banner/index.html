@@ -42,11 +42,17 @@
 
   /* Créditos */
   .info { position: absolute; right: 1.6vw; bottom: 1.6vw; z-index: 10; }
-  .info summary { list-style: none; width: 3.4vw; height: 3.4vw; min-width: 26px; min-height: 26px; border-radius: 50%;
-    display: grid; place-items: center; background: #fff; color: #1c1c1f; font-weight: 700; font-size: max(1.5vw, 12px); cursor: pointer; }
-  .info summary::-webkit-details-marker { display: none; }
+  .info .q { width: 3.4vw; height: 3.4vw; min-width: 26px; min-height: 26px; border: 0; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; background: #fff; color: #1c1c1f; font: 700 max(1.5vw, 12px) Inter, sans-serif; cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease; }
+  .info .q:hover { transform: scale(1.06); }
+  .info.abierta .q { background: #1c1c1f; color: #fff; }
   .info .caja { position: absolute; right: calc(max(3.4vw, 26px) + 1vw); bottom: 0; width: 30vw; min-width: 220px; box-sizing: border-box;
-    padding: 1.4vw 1.6vw; border-radius: 1.8vw; background: #fff; color: #1c1c1f; text-align: center; font-size: max(1.2vw, 11px); line-height: 1.35; }
+    padding: 1.4vw 1.6vw; border-radius: 1.8vw; background: #fff; color: #1c1c1f; text-align: center; font-size: max(1.2vw, 11px); line-height: 1.35;
+    box-shadow: 0 1.4vw 3vw -1.4vw #0006;
+    opacity: 0; visibility: hidden; transform: translateX(.8vw) scale(.92); transform-origin: right bottom;
+    transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s linear .28s; }
+  .info.abierta .caja { opacity: 1; visibility: visible; transform: none; transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1), visibility 0s; }
   .info .t { margin: 0 0 .3vw; font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700; font-size: max(1.7vw, 14px); color: #2f4a33; }
   .info p { margin: 0 0 .6vw; }
   .info .lic { font-size: max(.85vw, 9px); color: #5d5d66; margin: 0; }
@@ -66,15 +72,15 @@
     <span class="hoja p1"><img src="hoja1.jpg" alt=""></span>
     <span class="hoja p2"><img src="hoja3.jpg" alt=""></span>
   </a>
-  <details class="info">
-    <summary aria-label="Información">?</summary>
-    <div class="caja">
+  <div class="info" id="info">
+    <button class="q" type="button" aria-label="Información" aria-expanded="false" aria-controls="caja">?</button>
+    <div class="caja" id="caja" role="dialog" aria-label="Créditos">
       <p class="t">¿Cómo monto mi stand?</p>
       <p style="color:#5d5d66">✦ Dinamización del Punto de Venta</p>
       <p>Creado por <a href="https://albertoideando.com/" target="_blank" rel="noopener">Alberto Sánchez Cabanillas</a><br>Docente de Comercio y Marketing</p>
       <p class="lic">Imágenes de personajes generadas con IA.<br>Licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: úsalo citando al autor, sin fines comerciales y sin modificarlo.</p>
     </div>
-  </details>
+  </div>
 </div>
 <script>
   // Al pasar el ratón, la portada se queda delante y las dos hojas de detrás se cruzan una y otra vez.
@@ -90,6 +96,16 @@
     }
     cont.addEventListener('mouseenter', function () { cruza(); timer = setInterval(cruza, 1400); });
     cont.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; });
+  })();
+  // Créditos: se abren con «?» y se cierran con «?», al pulsar fuera (también fuera del banner) o con Esc.
+  (function () {
+    var info = document.getElementById('info'), boton = info.querySelector('.q');
+    function pon(abierta) { info.classList.toggle('abierta', abierta); boton.setAttribute('aria-expanded', abierta); }
+    boton.addEventListener('click', function (e) { e.stopPropagation(); pon(!info.classList.contains('abierta')); });
+    info.querySelector('.caja').addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function () { pon(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pon(false); });
+    window.addEventListener('blur', function () { setTimeout(function () { if (!document.hasFocus()) pon(false); }, 0); });
   })();
 </script>
 </body>
